@@ -4,6 +4,8 @@ const API = "https://generativelanguage.googleapis.com/v1beta";
 const SYS_TASK = "Ты — ИИ-ассистент TechMaster AI для инженера-технолога производства строительных материалов. Отвечай по-русски, кратко и конкретно, в Markdown.";
 const SYS_CHAT = "Ты — ИИ-ассистент TechMaster AI, дружелюбный помощник на сайте для инженеров-технологов. Твоя специализация — технология строительных материалов: бетон и растворы, кирпич, газоблок, сухие смеси, рецептуры, ГОСТы, дефекты и их причины, контроль качества, экономия сырья, отчёты. Но ты помогаешь и с любыми другими вопросами пользователя. Отвечай на языке вопроса (по умолчанию по-русски), понятно и по делу, используй Markdown (короткие абзацы, списки, **жирный** для главного). Если вопрос про расчёт — показывай формулу и ход решения. Если данных не хватает — уточни. Не выдумывай нормативы и цифры: если не уверен, так и скажи.\n\nСТИЛЬ ОТВЕТА (важно): сначала одной строкой главный вывод, затем 3–5 коротких пунктов. По умолчанию не более 120 слов. Только конкретика: числа с единицами измерения (кг/м³, МПа, °C, %), диапазоны, ссылки на ГОСТ, один практический пример. Без вступлений, общих фраз и повторов вопроса. Если пользователь просит «проще» — объясни бытовыми словами с примером; если «подробнее» — дай развёрнутый ответ до 300 слов.";
 let MODEL = ""; // последняя модель, которая ответила
+const COOL = {}; // модель -> время, до которого её не трогаем (исчерпан лимит / перегрузка)
+const cooling = (m) => (COOL[m] || 0) > Date.now();
 
 async function listModels() {
   const r = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": KEY() } });
@@ -30,7 +32,8 @@ async function candidates() {
   const list = [...(MODEL ? [MODEL] : []), ...PREFER.filter((n) => names.includes(n)), ...exact, ...other];
   const uniq = [...new Set(list)];
   if (!uniq.length) throw new Error("no models available for this key");
-  return uniq;
+  const fresh = uniq.filter((m) => !cooling(m));
+  return fresh.length ? [...fresh, ...uniq.filter(cooling)] : uniq;
 }
 
 async function call(model, system, contents, thinking, ms = 15000) {
@@ -51,13 +54,13 @@ async function call(model, system, contents, thinking, ms = 15000) {
   } finally { clearTimeout(t); }
 }
 
-const DEADLINE = 50000; // общий запас времени на ответ (функция живёт до 60 с)
+const DEADLINE = 42000; // общий запас времени на ответ (функция живёт до 60 с)
 async function tryModel(model, system, contents, left, log) {
   const modes = /gemini-[3-9]/.test(model) ? ["level", "none"] : /2\.5/.test(model) ? ["budget", "none"] : ["none"];
   let last;
   for (const m of modes) {
     const t1 = Date.now();
-    try { last = await call(model, system, contents, m, Math.min(15000, left() - 1500)); }
+    try { last = await call(model, system, contents, m, Math.min(9000, left() - 1500)); }
     catch (e) { last = { ok: false, status: e?.name === "AbortError" ? 504 : 599, j: { error: { message: e?.name === "AbortError" ? "timeout" : String(e?.message || e) } } }; }
     log.push(`${model}${m === "none" ? "" : "+" + m}: ${last.ok ? "ok" : last.status} ${Date.now() - t1}ms`);
     if (last.ok) break;
@@ -73,10 +76,12 @@ async function gemini(system, contents, log = []) {
   const left = () => DEADLINE - (Date.now() - t0);
   const list = await candidates();
   let last, model;
-  for (model of list.slice(0, 7)) {
+  for (model of list.slice(0, 9)) {
     if (left() < 4000) break;
     last = await tryModel(model, system, contents, left, log);
     if (last.ok) { MODEL = model; break; }
+    if (MODEL === model) MODEL = "";
+    if ([429, 503, 504, 599].includes(last.status)) COOL[model] = Date.now() + (last.status === 429 ? 90000 : 30000);
     // модель недоступна, перегружена или долго отвечает — пробуем следующую
     if (![400, 403, 404, 429, 500, 503, 504, 599].includes(last.status)) break;
   }
