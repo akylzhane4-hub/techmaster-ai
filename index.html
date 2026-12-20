@@ -526,7 +526,6 @@ window.tmSample=async function(){
 <div><b>0</b><span>регистраций: открыл и работаешь</span></div>
 </div>
 </section></div></section>
-<div class="mq" aria-hidden="true"><div class="mq-t"><span>Бетон и ЖБИ</span><span>Керамический кирпич</span><span>Полимерные изделия</span><span>ГОСТ 530</span><span>ГОСТ 10180</span><span>ГОСТ 11262</span><span>Пресс-испытание</span><span>ИИ-консультант</span><span>Паспорт качества</span><span>Входной контроль</span><span>Бетон и ЖБИ</span><span>Керамический кирпич</span><span>Полимерные изделия</span><span>ГОСТ 530</span><span>ГОСТ 10180</span><span>ГОСТ 11262</span><span>Пресс-испытание</span><span>ИИ-консультант</span><span>Паспорт качества</span><span>Входной контроль</span></div></div>
 <section id="s-concrete" class="psec"><header class="sh"><span class="sh-n">01</span><div><h2 class="sh-t"><span>Бетон</span></h2><p>Состав на 1 м³ и на партию, прогноз прочности, контроль и технологический отчёт</p></div></header>
 <div id="tab1">
 <div class="lab">
@@ -1911,7 +1910,7 @@ try{const bc=brickCanvas('#8f3a27','#a89a8c',4242,false);window.__brickURL=bc.to
     nav.classList.toggle('solid',window.scrollY>40)}
   let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;act()})}},{passive:true});addEventListener('resize',act);act();
   // появление: заголовки секций и карточки
-  const els=[...document.querySelectorAll('.sh, #app .card, .mq, .rv')];
+  const els=[...document.querySelectorAll('.sh, #app .card, .rv')];
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   els.forEach(e=>{if(!e.classList.contains('rv')&&!e.classList.contains('sh'))e.classList.add('rvx')});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
