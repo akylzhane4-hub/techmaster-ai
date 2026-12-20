@@ -117,6 +117,18 @@ pre{background:#f6efe7}
 .hfb .hb{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .hfb .go{width:auto;margin:0;padding:13px 22px;background:#f8eee3;color:#1b1210}.hfb .go:hover{background:#ff8a3d}
 .hfb .lnk{background:none;border:0;color:#fbf1e6;font:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#hero:not(.gl){background:radial-gradient(120% 80% at 20% 30%,rgba(11,9,8,.5),rgba(11,9,8,.93) 75%),var(--brick,none) center/240px repeat,#0b0908}
+#hero:not(.gl)::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,#0b0908);pointer-events:none}
+.hfb{z-index:1}
+.hwall{display:grid;grid-template-columns:repeat(6,34px);gap:4px;margin:0 0 22px;width:max-content}
+.hwall i{height:15px;border-radius:2px;background:linear-gradient(#c0583a,#8e3622);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);opacity:0;transform:translateY(-40px) rotate(-6deg);animation:hwb .55s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(.15s + var(--d)*.06s)}
+.hwall i:nth-child(n+7):nth-child(-n+12){transform:translate(19px,-40px) rotate(-6deg);animation-name:hwb2;background:linear-gradient(#d0754a,#9c4229)}
+.hwall i:nth-child(n+13){background:linear-gradient(#ffb27a,#e0773d)}
+@keyframes hwb{to{opacity:1;transform:none}}@keyframes hwb2{to{opacity:1;transform:translateX(19px)}}
+.hfb>.hk,.hfb>h1,.hfb>p,.hfb>.hb{animation:hfin .7s ease both}.hfb>h1{animation-delay:.25s}.hfb>p{animation-delay:.4s}.hfb>.hb{animation-delay:.55s}
+@keyframes hfin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hwall i,.hfb>*{animation:none!important;opacity:1!important;transform:none!important}}
+@media(max-width:760px){.hfb{padding-top:max(9vh,40px)}.hwall{grid-template-columns:repeat(6,28px)}}
 #hero.gl-wait .hfb,#hero.gl-wait .defs,#hero.gl-wait .back{opacity:0}
 #hero.gl .hfb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
 .defs{position:absolute;left:32.4%;width:33.9%;top:calc(35.9% - 2.2vw);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -418,11 +430,52 @@ window.tmSample=async function(){
   return null;
 };
 </script>
+<script>if(matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(const u of['https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/environments/RoomEnvironment.js']){const l=document.createElement('link');l.rel='modulepreload';l.href=u;l.crossOrigin='anonymous';document.head.appendChild(l)}}</script>
 </head>
 <body>
+<div id="ld" role="status" aria-label="Загрузка">
+<div class="ldin">
+<div class="ldlogo"><i></i>TechMaster AI</div>
+<div class="ldwall" id="ldw"></div>
+<div class="ldbar"><u id="ldb"></u></div>
+<div class="ldt"><span id="ldc">Замешиваем раствор</span><b id="ldp">0%</b></div>
+</div>
+</div>
+<script>
+/* Экран загрузки: только на компьютере при открытии заставки, держится, пока 3D-стена не готова */
+(function(){
+  const L=document.getElementById('ld'),desk=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onIntro=!location.hash||location.hash==='#home';
+  if(!desk||!onIntro){L.remove();window.__ld={set(){},finish(){}};return}
+  const W=document.getElementById('ldw'),B=[],C=['#9c3f2a','#8a3524','#a8472f','#7d2f22','#b0533a','#93402b'];
+  for(let r=0;r<5;r++){const row=r%2?[[0,14],...[0,1,2,3,4,5].map(c=>[18+c*36,32]),[234,14]]:[0,1,2,3,4,5,6].map(c=>[c*36,32]);
+    row.forEach(([x,w],c)=>{const b=document.createElement('i');b.style.left=x+'px';b.style.width=w+'px';b.style.bottom=(r*16)+'px';b.style.background=C[(r*5+c*3)%C.length];W.appendChild(b);B.push(b)})}
+  const T=['Замешиваем раствор','Кладём кирпичи','Выравниваем по уровню','Проверяем по ГОСТ','Почти готово'];
+  let tgt=10,cur=0,done=false,t0=performance.now(),lt=t0,hid=false;
+  const P=document.getElementById('ldp'),Bar=document.getElementById('ldb'),Cap=document.getElementById('ldc');
+  function hide(){if(hid)return;hid=true;L.classList.add('out');
+    try{const tm=window.__tm;if(tm&&tm.enter&&(!location.hash||location.hash==='#home'))tm.enter()}catch(e){}
+    setTimeout(()=>L.remove(),1000)}
+  window.__ld={set(v){tgt=Math.max(tgt,v)},finish(){if(done)return;tgt=100;done=true}};
+  function tick(now){
+    const creep=Math.min(90,10+(now-t0)/35);if(!done)tgt=Math.max(tgt,Math.min(creep,tgt+0.25));
+    const dt=now-lt;lt=now;cur+=(tgt-cur)*(1-Math.exp(-dt/(done?70:140)));if(tgt-cur<.5)cur=tgt;
+    const v=Math.round(cur);P.textContent=v+'%';Bar.style.width=v+'%';Cap.textContent=T[Math.min(T.length-1,Math.floor(v/20.5))];
+    const n=Math.round(B.length*v/100);B.forEach((b,i)=>b.classList.toggle('on',i<n));
+    if(done&&cur>=100){setTimeout(hide,250);return}
+    requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+  document.addEventListener('DOMContentLoaded',()=>__ld.set(30));
+  window.addEventListener('brickurl',()=>__ld.set(45));
+  window.addEventListener('tm3d-lib',()=>__ld.set(75));
+  window.addEventListener('tm3d',()=>__ld.finish());
+  setTimeout(()=>__ld.finish(),7000);
+})();
+</script>
 <section id="hero">
 <script>(function(){if(matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('hero');h.classList.add('gl-wait');setTimeout(()=>h.classList.remove('gl-wait'),4000)}})()</script>
 <div class="hfb">
+<div class="hwall" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i><i style="--d:16"></i><i style="--d:17"></i></div>
 <div class="hk">ИИ для технолога стройматериалов</div>
 <h1>Считаем <span>по кирпичику.</span></h1>
 <p>Бетон, керамический кирпич и полимерные изделия: составы, контроль партии и причины дефектов. Формулы считают, ИИ разбирает, технолог решает.</p>
@@ -1868,6 +1921,7 @@ function brickCanvas(base,mortar,seed,bump){
   return c;
 }
 try{const bc=brickCanvas('#8f3a27','#a89a8c',4242,false);window.__brickURL=bc.toDataURL('image/jpeg',.82);window.dispatchEvent(new Event('brickurl'))}catch(e){}
+try{document.getElementById('hero').style.setProperty('--brick',`url(${window.__brickURL})`)}catch(e){}
 document.querySelectorAll('#hero [data-a]').forEach(b=>b.onclick=()=>window.showTab&&showTab(b.dataset.a==='how'?'t3':'t6'));
 })();
 </script>
@@ -1990,6 +2044,7 @@ let THREE=null,RoomEnvironment=null;
 if(__desk){try{
   [THREE,{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]);
 }catch(e){THREE=null}}
+dispatchEvent(new Event('tm3d-lib'));
 
 const $=id=>document.getElementById(id);
 const hero=$('hero');
@@ -1999,7 +2054,7 @@ let renderer=null;
 if(!reduce&&THREE){try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){renderer=null}}
 
 if(!renderer){
-  hero.classList.remove('gl-wait');
+  hero.classList.remove('gl-wait');dispatchEvent(new Event('tm3d'));
   hero.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>goTab(b.dataset.a==='how'?'t3':'t6'));
 }else{
   hero.classList.add('gl');hero.classList.remove('gl-wait');
@@ -2429,6 +2484,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(pageTe
 layout();pieces.forEach(p=>p.delayIn=p.id==='nav'?0:.03+ORDER.indexOf(p.id)*.03);
 start();
 window.__tm={pieces,shatter,goBack,enter,flyTo,out,get mode(){return mode}};
+requestAnimationFrame(()=>requestAnimationFrame(()=>dispatchEvent(new Event('tm3d'))));
 }
 
 </script>
