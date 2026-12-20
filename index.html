@@ -117,6 +117,7 @@ pre{background:#f6efe7}
 .hfb .hb{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .hfb .go{width:auto;margin:0;padding:13px 22px;background:#f8eee3;color:#1b1210}.hfb .go:hover{background:#ff8a3d}
 .hfb .lnk{background:none;border:0;color:#fbf1e6;font:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#hero.gl-wait .hfb,#hero.gl-wait .defs,#hero.gl-wait .back{opacity:0}
 #hero.gl .hfb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
 .defs{position:absolute;left:32.4%;width:33.9%;top:calc(35.9% - 2.2vw);opacity:0;pointer-events:none;transition:opacity .4s}
 .defs.on{opacity:1;pointer-events:auto}
@@ -354,7 +355,18 @@ body.bt-hide #app>*:not(.tabs){transition:opacity .2s ease,transform .2s ease,fi
 /* === живая главная === */
 .hm-top{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:stretch}
 .hm-play{position:relative;min-height:320px;border-radius:14px;background:radial-gradient(120% 90% at 70% 10%,rgba(255,138,61,.16),rgba(0,0,0,.25));border:1px dashed rgba(255,226,204,.22);overflow:hidden;touch-action:none}
-.hm-bricks{position:absolute;inset:0;width:100%;height:100%}
+.hm-press{display:flex;flex-direction:column;gap:8px;padding:12px;touch-action:auto;border-style:solid;min-height:360px}
+.pr-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.pr-k{font:600 12px 'IBM Plex Mono',monospace;color:#ffb27a;letter-spacing:.06em;text-transform:uppercase}
+.pr-chips{display:flex;gap:6px;flex-wrap:wrap}.pr-chips .chip{margin:0;padding:6px 12px;font-size:13px}
+#prCv{flex:1;width:100%;min-height:210px;display:block}
+.pr-foot{display:flex;flex-direction:column;gap:8px}
+.pr-go{margin:0!important;width:100%;padding:12px!important}
+.pr-out{margin:0;font-size:13.5px;line-height:1.5;color:#e2cdb9;min-height:40px}.pr-out b{color:#fff}
+.pr-ai{margin-left:6px;background:none;border:0;padding:0;color:#ffb27a;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:900px){.hm-press{min-height:0}#prCv{height:230px;flex:none}}
+@media(min-width:761px){.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs .tab{white-space:nowrap;flex:none}.tabs .tab:not(.brand){padding-left:11px;padding-right:11px}.tabs .tab.brand{margin-right:auto!important}}
+@media(max-width:760px){#tab1 table,#tab7 table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .hm-tip{position:absolute;left:14px;top:12px;font:500 12px 'IBM Plex Mono',monospace;color:#ffb27a;letter-spacing:.04em;pointer-events:none;animation:tipb 2.4s ease-in-out infinite}
 @keyframes tipb{50%{opacity:.45}}
 @media(max-width:900px){.hm-top{grid-template-columns:1fr}.hm-play{min-height:220px}}
@@ -362,15 +374,6 @@ body.bt-hide #app>*:not(.tabs){transition:opacity .2s ease,transform .2s ease,fi
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 .tilt{transition:transform .2s ease,border-color .15s;will-change:transform;background-image:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(255,138,61,.13),transparent 60%)!important}
-.rv-vp{overflow:hidden;cursor:grab;touch-action:pan-y;margin:0 -6px;padding:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.rv-vp.drag{cursor:grabbing}.rv-tr{display:flex;gap:14px;width:max-content;user-select:none}
-.rv-c{margin:0;width:330px;flex:0 0 330px;padding:18px 20px;border-radius:16px;background:rgba(22,13,10,.9);border:1px solid rgba(255,226,204,.16);transition:transform .25s,border-color .25s}
-.rv-c:hover{transform:translateY(-4px) rotate(-.4deg);border-color:#ff8a3d}
-.rv-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.rv-h i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#ff8a3d,#b5452b);flex:none}
-.rv-c.fix .rv-h i{background:linear-gradient(135deg,#6fd39a,#2e7d57)}
-.rv-h b{display:block;color:#fff;font-size:14px}.rv-h span{font-size:12px;color:#cdbbaa}.rv-h em{margin-left:auto;font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#ffb27a;border:1px solid rgba(255,178,122,.4);border-radius:99px;padding:2px 8px;white-space:nowrap}
-.rv-c.fix .rv-h em{color:#6fd39a;border-color:rgba(111,211,154,.45)}
-.rv-c blockquote{margin:0;color:#fff;font-size:15px;line-height:1.55}.rv-c p{margin:8px 0 0;font-size:13px;color:#cdbbaa;line-height:1.5}.rv-c.fix p{color:#9fe0bb}
 .mx{display:grid;grid-template-columns:200px 1fr 1.2fr;gap:22px;align-items:center;padding:24px!important}
 .mx-ings{display:grid;gap:10px}
 .mx-ing{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,226,204,.2);background:rgba(0,0,0,.25);color:#fff;font:inherit;cursor:grab;touch-action:none;transition:transform .15s,border-color .15s}
@@ -417,47 +420,12 @@ window.tmSample=async function(){
 </script>
 </head>
 <body>
-<div id="ld" role="status" aria-label="Загрузка">
-<div class="ldin">
-<div class="ldlogo"><i></i>TechMaster AI</div>
-<div class="ldwall" id="ldw"></div>
-<div class="ldbar"><u id="ldb"></u></div>
-<div class="ldt"><span id="ldc">Замешиваем раствор</span><b id="ldp">0%</b></div>
-</div>
-</div>
-<script>
-(function(){
-  const W=document.getElementById('ldw'),B=[],C=['#9c3f2a','#8a3524','#a8472f','#7d2f22','#b0533a','#93402b'];
-  for(let r=0;r<5;r++){const row=r%2?[[0,14],...[0,1,2,3,4,5].map(c=>[18+c*36,32]),[234,14]]:[0,1,2,3,4,5,6].map(c=>[c*36,32]);
-    row.forEach(([x,w],c)=>{const b=document.createElement('i');b.style.left=x+'px';b.style.width=w+'px';b.style.bottom=(r*16)+'px';b.style.background=C[(r*5+c*3)%C.length];W.appendChild(b);B.push(b)})}
-  const T=['Замешиваем раствор','Кладём кирпичи','Выравниваем по уровню','Проверяем по ГОСТ','Почти готово'];
-  let tgt=8,cur=0,done=false,t0=performance.now(),lt=t0,hid=false;
-  const P=document.getElementById('ldp'),Bar=document.getElementById('ldb'),Cap=document.getElementById('ldc');
-  function hide(){if(hid)return;hid=true;setTimeout(()=>{const L=document.getElementById('ld');if(!L)return;L.classList.add('out');
-      try{if(!location.hash||location.hash==='#home'){const tm=window.__tm;if(tm&&tm.enter)tm.enter()}}catch(e){}
-      setTimeout(()=>L.remove(),1000)},220)}
-  window.__ld={set(v){tgt=Math.max(tgt,v)},finish(){if(done)return;tgt=100;done=true;setTimeout(hide,1400)}};
-  function tick(now){
-    const creep=Math.min(88,8+(now-t0)/60);if(!done)tgt=Math.max(tgt,Math.min(creep,tgt+0.15));
-    const dt=now-lt;lt=now;cur+=(tgt-cur)*(1-Math.exp(-dt/(done?90:160)));if(tgt-cur<.5)cur=tgt;
-    const v=Math.round(cur);P.textContent=v+'%';Bar.style.width=v+'%';Cap.textContent=T[Math.min(T.length-1,Math.floor(v/20.5))];
-    const n=Math.round(B.length*v/100);B.forEach((b,i)=>b.classList.toggle('on',i<n));
-    if(done&&cur>=100){hide();return}
-    requestAnimationFrame(tick)}
-  requestAnimationFrame(tick);
-  document.addEventListener('DOMContentLoaded',()=>__ld.set(35));
-  if(document.fonts)document.fonts.ready.then(()=>__ld.set(55));
-  let loaded=false,bricks=false;const maybe=()=>{if(loaded&&bricks)__ld.finish()};
-  window.addEventListener('brickurl',()=>{bricks=true;__ld.set(80);maybe()});
-  window.addEventListener('load',()=>{loaded=true;__ld.set(70);maybe();setTimeout(()=>__ld.finish(),2500)});
-  setTimeout(()=>__ld.finish(),5000);
-})();
-</script>
 <section id="hero">
+<script>(function(){if(matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('hero');h.classList.add('gl-wait');setTimeout(()=>h.classList.remove('gl-wait'),4000)}})()</script>
 <div class="hfb">
 <div class="hk">ИИ для технолога стройматериалов</div>
 <h1>Считаем <span>по кирпичику.</span></h1>
-<p>Состав бетона, контроль партии и причины дефектов. Формулы считают, ИИ разбирает, технолог решает.</p>
+<p>Бетон, керамический кирпич и полимерные изделия: составы, контроль партии и причины дефектов. Формулы считают, ИИ разбирает, технолог решает.</p>
 <div class="hb"><button class="go" data-a="demo">Перейти на сайт</button><button class="go2" id="heroAi" type="button">Спросить ИИ-консультанта</button><button class="lnk" data-a="how">Как это работает</button></div>
 </div>
 <div class="defs" id="defs" aria-hidden="true">
@@ -473,21 +441,21 @@ window.tmSample=async function(){
 <div class="band"></div>
 <div class="wrap" id="app">
 <div class="apph">TechMaster AI</div>
-<div class="tabs"><button class="tab brand" id="t0"><i></i>TechMaster AI</button><button class="tab" id="t6">Главная</button><button class="tab on" id="t1">Расчёт бетона</button><button class="tab" id="t7">Модули</button><button class="tab" id="t4">Калькулятор</button><button class="tab" id="t2">Диагностика</button><button class="tab aitab" id="t5" type="button">ИИ-консультант</button><button class="tab ln" id="t3"> Методика</button></div>
+<div class="tabs"><button class="tab brand" id="t0"><i></i>TechMaster AI</button><button class="tab" id="t6">Главная</button><button class="tab on" id="t1">Бетон</button><button class="tab" id="tbk" type="button">Кирпич</button><button class="tab" id="tpl" type="button">Полимеры</button><button class="tab" id="t7">Модули</button><button class="tab" id="t4">Калькулятор</button><button class="tab" id="t2">Диагностика</button><button class="tab aitab" id="t5" type="button">ИИ-консультант</button><button class="tab ln" id="t3"> Методика</button></div>
 
 <div id="tab6" class="hid">
 <section class="card hm-hero">
 <div class="hm-top"><div class="hm-txt">
 <div class="hm-k">ИИ-ассистент инженера-технолога</div>
 <h1>Помощник технолога стройматериалов — от сырья до паспорта качества</h1>
-<p class="hm-lead">TechMaster AI — рабочее место технолога: приёмка сырья, подбор составов, контроль партии и испытания кубов, режимы твердения, склад и справочник ГОСТ. Формулы считают по нормам, а искусственный интеллект объясняет отклонения и готовит документы.</p>
+<p class="hm-lead">TechMaster AI — рабочее место технолога бетона, керамического кирпича и полимерных изделий: приёмка сырья, подбор составов, контроль партии и испытания образцов, режимы твердения, склад и справочник ГОСТ. Формулы считают по нормам, а искусственный интеллект объясняет отклонения и готовит документы.</p>
 <div class="hm-cta"><button class="go" data-go="t1">Рассчитать партию</button><button class="hm-b2" data-go="t4">Калькулятор</button><button class="hm-b2" data-go="ai">Спросить ИИ-консультанта</button></div>
 </div>
-<div class="hm-play"><canvas id="hmBricks" class="hm-bricks" aria-label="Кирпичики, которые можно бросать"></canvas><span class="hm-tip">Хватайте и бросайте кирпичики</span></div></div>
+<div class="hm-play hm-press" id="prBox"><div class="pr-head"><span class="pr-k">Пресс-испытание</span><div class="pr-chips" id="prS"><button class="chip on" data-s="c" type="button">Бетон</button><button class="chip" data-s="b" type="button">Кирпич</button><button class="chip" data-s="p" type="button">Полимер</button></div></div><canvas id="prCv" aria-label="Пресс и график нагрузки"></canvas><div class="pr-foot"><button class="go pr-go" id="prGo" type="button">Испытать образец</button><p class="pr-out" id="prOut">Бетонный куб 150 мм. Нажмите «Испытать образец».</p></div></div></div>
 <div class="hm-facts">
-<div><b data-count="6">6</b><span>модулей для работы технолога</span></div>
-<div><b data-count="5">5</b><span>видов продукции в диагностике</span></div>
-<div><b data-count="17">17</b><span>стандартов в справочнике ГОСТ</span></div>
+<div><b data-count="8">8</b><span>модулей для работы технолога</span></div>
+<div><b data-count="6">6</b><span>видов продукции в диагностике</span></div>
+<div><b data-count="24">24</b><span>стандартов в справочнике ГОСТ</span></div>
 <div><b>0</b><span>регистраций: открыл и работаешь</span></div>
 </div>
 </section>
@@ -496,7 +464,7 @@ window.tmSample=async function(){
 <div class="hm-grid rv">
 <button class="card hm-s tilt" data-go="t1"><i>01</i><b>Расчёт и контроль партии</b><span>Состав на 1 м³ и на партию, прогноз прочности, графики, ИИ-анализ и отчёт.</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="t4"><i>02</i><b>Калькулятор материалов</b><span>В/Ц, расход на партию, объём бетона, прочность по В/Ц — с единицами и пояснением.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="t2"><i>03</i><b>Диагностика дефектов</b><span>Бетон и ЖБИ, плитка, кирпич, газоблок, сухие смеси: причины, проверка, меры.</span><u>Открыть →</u></button>
+<button class="card hm-s tilt" data-go="t2"><i>03</i><b>Диагностика дефектов</b><span>Бетон и ЖБИ, плитка, кирпич, газоблок, сухие смеси, полимерные изделия: причины, проверка, меры.</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="ai"><i>04</i><b>ИИ-консультант</b><span>Короткие ответы с цифрами и ГОСТ, кнопки «Объясни проще» и «Подробнее».</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="t3"><i>05</i><b>Методика</b><span>Какие формулы и нормы использует сайт и где их ограничения.</span><u>Открыть →</u></button>
 </div>
@@ -507,8 +475,10 @@ window.tmSample=async function(){
 <button class="card hm-s tilt" data-go="m:raw"><i>Сырьё</i><b>Входной контроль</b><span>Модуль крупности песка, лещадность щебня, цемент и вода — сравнение с ГОСТ.</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="m:mix"><i>Составы</i><b>Раствор, влажность, добавки</b><span>Кладочный раствор М50–М200, пересчёт состава на влажность, дозировка добавок.</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="m:cur"><i>Твердение</i><b>Зима и пропарка</b><span>Набор прочности по температуре, критическая прочность, режим пропарки ЖБИ.</span><u>Открыть →</u></button>
+<button class="card hm-s tilt" data-go="m:brick"><i>Кирпич</i><b>Керамический кирпич</b><span>Прочность и марка по ГОСТ 530, водопоглощение, плотность, усадка глины, расход на кладку.</span><u>Открыть →</u></button>
+<button class="card hm-s tilt" data-go="m:poly"><i>Полимеры</i><b>Полимерные изделия</b><span>Состав полимерпесчаной смеси, ПТР сырья, прочность и водопоглощение образцов, усадка в форме.</span><u>Открыть →</u></button>
 <button class="card hm-s tilt" data-go="m:stock"><i>Склад</i><b>Потребность в материалах</b><span>План выпуска по классам → сколько цемента, песка и щебня нужно и что докупить.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:gost"><i>ГОСТ</i><b>Справочник с ИИ</b><span>17 главных стандартов с поиском и кратким объяснением от ИИ.</span><u>Открыть →</u></button>
+<button class="card hm-s tilt" data-go="m:gost"><i>ГОСТ</i><b>Справочник с ИИ</b><span>24 главных стандарта по бетону, кирпичу и полимерам с поиском и объяснением от ИИ.</span><u>Открыть →</u></button>
 </div>
 
 <h2 class="hm-h rv">Попробуйте: соберите замес <small>перетащите материалы в бетономешалку</small></h2>
@@ -531,12 +501,10 @@ window.tmSample=async function(){
 </div>
 
 <div class="hm-two">
-<div class="card"><h2>Для кого</h2><ul class="hm-list"><li><b>Инженер-технолог</b> бетонного завода или завода ЖБИ</li><li><b>Лаборант</b> — проверка партии и отчёт</li><li><b>Мастер участка</b> — быстрый расчёт материалов</li><li><b>Студент</b> строительной специальности</li></ul></div>
-<div class="card"><h2>Почему результату можно доверять</h2><ul class="hm-list"><li>Цифры состава считают <b>формулы</b>, а не ИИ</li><li>Проверка идёт по <b>ГОСТ</b> 7473, 10180, 18105, 27006</li><li>ИИ только объясняет и предлагает, решает <b>технолог</b></li><li>Отчёт напоминает: состав подтверждается <b>лабораторно</b></li></ul></div>
+<div class="card"><h2>Для кого</h2><ul class="hm-list"><li><b>Инженер-технолог</b> бетонного завода, завода ЖБИ, кирпичного завода или цеха полимерных изделий</li><li><b>Лаборант</b> — проверка партии и отчёт</li><li><b>Мастер участка</b> — быстрый расчёт материалов</li><li><b>Студент</b> строительной специальности</li></ul></div>
+<div class="card"><h2>Почему результату можно доверять</h2><ul class="hm-list"><li>Цифры состава считают <b>формулы</b>, а не ИИ</li><li>Проверка идёт по <b>ГОСТ</b>: 7473, 10180, 18105, 27006 для бетона, 530 и 8462 для кирпича, 11262 и 11645 для полимеров</li><li>ИИ только объясняет и предлагает, решает <b>технолог</b></li><li>Отчёт напоминает: состав подтверждается <b>лабораторно</b></li></ul></div>
 </div>
 
-<h2 class="hm-h rv">Отзывы участников тестирования <small>9 человек · тяните ленту</small></h2>
-<div class="rv-vp" id="rvVp"><div class="rv-tr" id="rvTr"><figure class="rv-c ok"><div class="rv-h"><i>ТМ</i><div><b>Тимур, 20 лет</b><span>студент КазГАСА</span></div><em>отзыв</em></div><blockquote>«Система быстро отвечает и объясняет сложные строительные темы простыми словами. Интерфейс понятный».</blockquote></figure><figure class="rv-c ok"><div class="rv-h"><i>АЛ</i><div><b>Алихан, 23 года</b><span>студент технического университета</span></div><em>отзыв</em></div><blockquote>«Калькулятор удобный, не нужно искать формулы и долго считать. Пояснение помогает понять, откуда результат».</blockquote></figure><figure class="rv-c ok"><div class="rv-h"><i>ТК</i><div><b>Тимур, 21 год</b><span>студент КазНУ</span></div><em>отзыв</em></div><blockquote>«Всё было понятно, понравился дизайн сайта».</blockquote><p>Замечание про фон учли: текст стал контрастнее.</p></figure><figure class="rv-c ok"><div class="rv-h"><i>АС</i><div><b>Алихан, 22 года</b><span>студент Satbayev University</span></div><em>отзыв</em></div><blockquote>«Бәрі түсінікті әрі ыңғайлы, сайттың фоны суреттері өте ұнады».</blockquote><p>Перевод: всё понятно и удобно, очень понравились фоновые изображения.</p></figure><figure class="rv-c fix"><div class="rv-h"><i>АМ</i><div><b>Амир, 19 лет</b><span>студент КИМЭП</span></div><em>замечание → исправлено</em></div><blockquote>«Долго искал ИИ-консультанта».</blockquote><p>Исправили: ИИ-консультант теперь в верхнем меню.</p></figure><figure class="rv-c fix"><div class="rv-h"><i>ДИ</i><div><b>Диана, 21 год</b><span>студентка КазГАСА</span></div><em>замечание → исправлено</em></div><blockquote>«Не хватало единиц измерения».</blockquote><p>Исправили: у каждого поля и результата есть кг, м³, МПа.</p></figure><figure class="rv-c fix"><div class="rv-h"><i>НУ</i><div><b>Нурсултан, 22 года</b><span>студент КазНТУ</span></div><em>замечание → исправлено</em></div><blockquote>«Графики были неудобными, анализ шёл с задержкой».</blockquote><p>Исправили: подписи осей, легенда, мгновенный предварительный результат.</p></figure><figure class="rv-c fix"><div class="rv-h"><i>АР</i><div><b>Аружан, 20 лет</b><span>студентка КазГАСА</span></div><em>замечание → исправлено</em></div><blockquote>«Текст сливался с кирпичным фоном».</blockquote><p>Исправили: фон затемнён, карточки плотнее.</p></figure><figure class="rv-c fix"><div class="rv-h"><i>ДА</i><div><b>Данияр, 24 года</b><span>младший инженер-технолог</span></div><em>замечание → исправлено</em></div><blockquote>«Ответы ИИ слишком длинные и общие».</blockquote><p>Исправили: короткий вывод, цифры и ГОСТ, кнопка «Объясни проще».</p></figure></div></div>
 
 <h2 class="hm-h rv">Команда TechMasterAI · ИСМУК-25-1</h2>
 <div class="hm-team rv">
@@ -674,8 +642,8 @@ window.tmSample=async function(){
 </div>
 
 <div id="tab7" class="hid">
-<div class="card"><h2>Модули технолога</h2><p class="sub">Всё, что технолог делает в течение смены: от приёмки сырья до паспорта качества партии.</p><div class="chips mnav" id="mnav"></div></div>
-<div id="m-lab" class="mod"></div><div id="m-raw" class="mod hid"></div><div id="m-mix" class="mod hid"></div><div id="m-cur" class="mod hid"></div><div id="m-stock" class="mod hid"></div><div id="m-gost" class="mod hid"></div>
+<div class="card"><h2>Модули технолога</h2><p class="sub">Бетон, керамический кирпич и полимерные изделия: всё, что технолог делает за смену, от приёмки сырья до паспорта качества партии.</p><div class="chips mnav" id="mnav"></div></div>
+<div id="m-lab" class="mod"></div><div id="m-raw" class="mod hid"></div><div id="m-mix" class="mod hid"></div><div id="m-cur" class="mod hid"></div><div id="m-brick" class="mod hid"></div><div id="m-poly" class="mod hid"></div><div id="m-stock" class="mod hid"></div><div id="m-gost" class="mod hid"></div>
 </div>
 
 <div id="tab4" class="hid">
@@ -704,6 +672,8 @@ window.tmSample=async function(){
 <div><b>Расчёт состава</b>Метод абсолютных объёмов. В/Ц по формуле Боломея–Скрамтаева, водопотребность по подвижности и крупности щебня, поправка на влажность песка.</div>
 <div><b>Что делает ИИ</b>Анализирует готовый результат и фактический контроль: проверяет параметры, ранжирует причины дефектов, предлагает корректировки и экономию, пишет выводы.</div>
 <div><b>Нормативная база</b>ГОСТ 7473 (бетонные смеси), ГОСТ 18105 и ГОСТ 10180 (прочность), ГОСТ 27006 (подбор состава). Пределы В/Ц по условиям эксплуатации ориентировочные.</div>
+<div><b>Кирпич</b>Прочность R = P / A по ГОСТ 8462, марка по средней и наименьшей прочности из ГОСТ 530. Водопоглощение (m₂ − m₁) / m₁, плотность по ГОСТ 7025. Расход на кладку — со швами 10 мм.</div>
+<div><b>Полимерные изделия</b>ПТР = m · 600 / t по ГОСТ 11645, прочность при растяжении F / (b · h) по ГОСТ 11262, водопоглощение по ГОСТ 4650, усадка (форма − изделие) / форма.</div>
 <div><b>Ограничения</b>Прототип. Состав надо подтвердить пробным замесом и испытаниями на 7 и 28 сутки.</div>
 <div><b>ИИ-ассистент</b>Анализ и диагностику выполняет ИИ Google Gemini. Если он не ответил, ассистент продолжает работу на встроенных правилах TechMaster. В правом нижнем углу — чат: ИИ отвечает на любые вопросы.</div>
 </div>
@@ -724,7 +694,7 @@ const SLR={1:[1,4],2:[5,9],3:[10,15],4:[16,20],5:[21,26]};
 const SLT={1:'П1 (1–4 см)',2:'П2 (5–9 см)',3:'П3 (10–15 см)',4:'П4 (16–20 см)',5:'П5 (21+ см)'};
 const S={grade:'B25',sl:3,agg:20,pl:true,def:'strength',cond:'in',pt:'concrete',mix:.5};
 const COND={in:[' В помещении',0.65],out:[' Улица, заморозка',0.55],gw:[' Фундамент в грунтовых водах',0.50]};
-const PT={concrete:'Бетон / ЖБИ',tile:'Тротуарная плитка',brick:'Керамический кирпич',aero:'Газоблок',dry:'Сухая смесь'};
+const PT={concrete:'Бетон / ЖБИ',tile:'Тротуарная плитка',brick:'Керамический кирпич',aero:'Газоблок',dry:'Сухая смесь',poly:'Полимерные изделия'};
 const fmt={sm:v=>v+' %',slf:v=>v+' см',r7:v=>v+' МПа',tm:v=>v+' °C',wcf:v=>(+v).toFixed(2).replace('.',',')+' (вода/цемент)'};
 
 function mk(id,items,key,label){
@@ -1270,6 +1240,7 @@ let curK=undefined;const ORD={null:0,t6:1,t1:2,t7:3,t4:4,t2:5,t3:6};
 function applyRoute(k){
   document.body.classList.toggle('pg',!!k);
   Object.keys(TABS).forEach(t=>{$(TABS[t]).classList.toggle('hid',t!==k);$(t).classList.toggle('on',t===k)});
+  setTimeout(()=>window.__navMod&&__navMod(),0);
   window.scrollTo(0,0);
   if(!k&&window.__tm&&window.__tm.enter)window.__tm.enter();
   setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(k==='t1'&&window.CORE)CORE.resize()},40);
@@ -1332,6 +1303,7 @@ function render(k){
   document.documentElement.dataset.dir=dir;
   const pop=()=>{const el=k?$(TABS[k]):null;if(el){el.classList.remove('pgin');void el.offsetWidth;el.classList.add('pgin')}};
   if(first||rm){applyRoute(k);return}
+  if(matchMedia('(max-width:760px),(pointer:coarse)').matches){applyRoute(k);pop();return}
   const [ox,oy]=lastPt||[innerWidth/2,innerHeight/2];lastPt=null;
   if(prev===null&&k){const tm=window.__tm;let wait=0;if(tm&&tm.out&&tm.mode==='idle'){tm.out();wait=700}else if(tm&&tm.mode==='out')wait=350;
     setTimeout(()=>BT.play('fromHome',ox,oy,()=>{applyRoute(k);pop()}),wait);return}
@@ -1343,7 +1315,10 @@ function fromHash(){render(BACKR[(location.hash||'').slice(1)]||null)}
 window.addEventListener('hashchange',fromHash);
 window.showTab=showTab;
 $('t0').onclick=()=>showTab(null);
+$('tbk').onclick=()=>window.tmOpenMod&&tmOpenMod('brick');$('tpl').onclick=()=>window.tmOpenMod&&tmOpenMod('poly');
+window.__navMod=()=>{const m=curK==='t7'?window.__mod:null;$('tbk').classList.toggle('on',m==='brick');$('tpl').classList.toggle('on',m==='poly');$('t7').classList.toggle('on',curK==='t7'&&m!=='brick'&&m!=='poly')};
 Object.keys(TABS).forEach(k=>$(k).onclick=()=>showTab(k));
+$('t7').onclick=()=>window.tmOpenMod&&tmOpenMod(['brick','poly'].includes(window.__mod)?'lab':(window.__mod||'lab'));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='ai'){window.tmOpenChat&&window.tmOpenChat()}else if(g.startsWith('m:')){window.tmOpenMod&&window.tmOpenMod(g.slice(2))}else showTab(g)});
 fromHash();
 
@@ -1352,7 +1327,11 @@ const FB={concrete:['Быстрое испарение воды и отсутс�
 tile:['Недостаточное уплотнение или вибропрессование','Избыток воды в смеси и быстрая сушка','Нарушение режима твердения'],
 brick:['Неравномерная сушка сырца','Высокая влажность формовки или примеси в глине','Слишком быстрый нагрев при обжиге'],
 aero:['Нарушение соотношения газообразователя и температуры смеси','Неравномерное созревание массива','Ошибки резки и автоклавной обработки'],
-dry:['Нарушение дозировки воды при затворении','Влажное хранение или истёкший срок годности','Загрязнение или неоднородность смеси']};
+dry:['Нарушение дозировки воды при затворении','Влажное хранение или истёкший срок годности','Загрязнение или неоднородность смеси'],
+poly:['Перегрев или недогрев расплава при формовании','Влажный или загрязнённый песок, мало полимера в смеси','Неравномерное охлаждение в форме и внутренние напряжения']};
+/* пример описания дефекта для каждого вида продукции */
+const PTX={concrete:'Мелкие трещины сеткой появились через 3 дня после заливки плиты. Температура воздуха +32 °C, плиту не укрывали и не увлажняли.',tile:'Плитка крошится по краям после первой зимы, на поверхности выбоины. Формовали вибропрессом, сушили на солнце.',brick:'После обжига на кирпиче сквозные трещины и посечки, часть партии с белыми пятнами. Сушили в камере двое суток.',aero:'Газоблок после автоклава с трещинами по углам, плотность в разных частях массива разная.',dry:'Плиточный клей после затворения быстро густеет, плитка через неделю отходит от основания.',poly:'Полимерпесчаная плитка после остывания покоробилась, на изломе видны непромешанные зёрна песка и пустоты.'};
+let __ptx=PTX.concrete;$('pt').addEventListener('click',()=>setTimeout(()=>{const d=$('dd');if(!d.value.trim()||d.value===__ptx){d.value=PTX[S.pt]||'';__ptx=d.value}},0));
 async function diag(){
   const pt=S.pt,txt=$('dd').value.trim(),btn=$('dgo');
   $('dc').classList.remove('hid');$('dmode').textContent='ИИ';$('dout').innerHTML='';
@@ -1586,6 +1565,62 @@ function stInit(){stRows();stCalc();
   $('st_ai').onclick=()=>ask('Склад бетонного завода: '+window.__stk+'. Что докупить в первую очередь и на что обратить внимание?');
 }
 
+/* ================= 7. КЕРАМИЧЕСКИЙ КИРПИЧ ================= */
+const BMARK=[[300,30,25],[250,25,20],[200,20,17.5],[175,17.5,15],[150,15,12.5],[125,12.5,10],[100,10,7.5]];
+const BDENS=[[0.7,700],[0.8,800],[1.0,1000],[1.2,1200],[1.4,1400],[2.0,2000],[2.4,2400]];
+const BFMT={1:['1НФ одинарный',250,120,65],1.4:['1,4НФ полуторный',250,120,88],2.1:['2,1НФ двойной',250,120,138]};
+function brickHTML(){return `<div class="card"><h2>Керамический кирпич</h2><p class="sub">Испытания по ГОСТ 530, 8462 и 7025, усадка глины при сушке и обжиге, расход кирпича и раствора на кладку.</p>
+<div class="mgrid2">
+<div class="msub"><h3>Прочность при сжатии · ГОСТ 8462</h3><p class="sub">Разрушающая нагрузка 5 образцов, кН</p><div class="mg5">${[245,262,231,270,252].map((v,i)=>fld('bk_p'+i,'№'+(i+1),'кН',v)).join('')}</div>
+<div class="mg2">${fld('bk_a','Длина опорной грани','мм',125)}${fld('bk_b','Ширина опорной грани','мм',120)}</div>${sel('bk_m','Требуемая марка',BMARK.slice().reverse().map(([m])=>[m,'М'+m]),150)}<div id="bk_out"></div></div>
+<div class="msub"><h3>Водопоглощение и плотность · ГОСТ 7025</h3><div class="mg2">${fld('bw_1','Масса сухого образца','г',3300)}${fld('bw_2','Масса после насыщения водой','г',3720)}</div>
+<div class="mg2">${fld('bw_l','Длина','мм',250)}${fld('bw_w','Ширина','мм',120)}${fld('bw_h','Высота','мм',65)}${fld('bw_v','Пустотность','%',0)}</div>${sel('bw_t','Вид изделия',[['r','рядовой'],['f','лицевой']],'r')}<div id="bw_out"></div></div>
+<div class="msub"><h3>Усадка глины при сушке и обжиге</h3><p class="sub">Расстояние между метками на образце</p><div class="mg2">${fld('bs_0','После формовки','мм',100)}${fld('bs_1','После сушки','мм',94)}${fld('bs_2','После обжига','мм',92.8)}</div><div id="bs_out"></div></div>
+<div class="msub"><h3>Расход на кладку</h3><div class="mg2">${fld('bc_s','Площадь стены','м²',25)}${fld('bc_o','Окна и двери','м²',4)}</div><div class="mg2">${sel('bc_f','Формат кирпича',Object.keys(BFMT).map(k=>[k,BFMT[k][0]]),1)}${sel('bc_t','Толщина стены',[[0.5,'в 0,5 кирпича (120 мм)'],[1,'в 1 кирпич (250 мм)'],[1.5,'в 1,5 кирпича (380 мм)'],[2,'в 2 кирпича (510 мм)']],1)}</div><div id="bc_out"></div></div>
+</div>
+<div class="mbtns"><button class="go rp-o" id="bk_ai" style="margin:0;width:auto">Спросить ИИ о результатах по кирпичу</button></div>
+<p class="pnote">Марки по прочности и классы плотности — по ГОСТ 530-2012 (кратко). Расход кирпича — со швами 10 мм, запас 5 % на бой и подрезку. Перед приёмкой партии сверяйте с полным текстом стандарта.</p></div>`}
+function brickCalc(){
+  const P=[0,1,2,3,4].map(i=>num('bk_p'+i)).filter(x=>x>0),A=num('bk_a')*num('bk_b');
+  const R=P.map(p=>p*1000/A),avg=R.reduce((s,x)=>s+x,0)/(R.length||1),mn=Math.min(...R);
+  const got=BMARK.find(([m,a,b])=>avg>=a&&mn>=b),req=BMARK.find(([m])=>m==$('bk_m').value);
+  $('bk_out').innerHTML=`<div class="cres mres">${res('Средняя прочность',n2(avg),'МПа, образцов: '+R.length)+res('Наименьшая',n2(mn),'МПа')+res('Марка по результатам',got?'М'+got[0]:'ниже М100','по ГОСТ 530')}</div><div class="mtiles">${tile(avg>=req[1]&&mn>=req[2],`Для М${req[0]} нужно: средняя ≥ ${n2(req[1])} МПа, наименьшая ≥ ${n2(req[2])} МПа`)}</div><p class="note2">Прочность образцов, МПа: ${R.map(x=>n2(x)).join(' · ')}. R = P / A, площадь A = ${n0(A)} мм².</p>`;
+  const m1=num('bw_1'),m2=num('bw_2'),W=(m2-m1)/m1*100,face=$('bw_t').value==='f';
+  const V=num('bw_l')*num('bw_w')*num('bw_h')/1e6*(1-num('bw_v')/100),rho=m1/V,cls=BDENS.find(([,mx])=>rho<=mx);
+  $('bw_out').innerHTML=`<div class="cres mres">${res('Водопоглощение',n2(W),'% по массе')+res('Средняя плотность',n0(rho),'кг/м³')+res('Класс плотности',cls?String(cls[0]).replace('.',','):'выше 2,4','по ГОСТ 530')}</div><div class="mtiles">${tile(W>=6&&(!face||W<=14),`Водопоглощение ${n2(W)} % (норма ≥ 6 %${face?', для лицевого ≤ 14 %':''})`)}</div>`;
+  const L0=num('bs_0'),L1=num('bs_1'),L2=num('bs_2'),air=(L0-L1)/L0*100,fire=(L1-L2)/L1*100,tot=(L0-L2)/L0*100,k=1/(1-tot/100);
+  $('bs_out').innerHTML=`<div class="cres mres">${res('Воздушная усадка',n2(air),'% при сушке')+res('Огневая усадка',n2(fire),'% при обжиге')+res('Общая усадка',n2(tot),'%')}</div><div class="mtiles">${tile(air<=10,air<=10?'Сушку можно вести в обычном режиме':'Высокая воздушная усадка: сушите мягче, иначе сырец трескается. Можно добавить отощитель (песок, шамот)')}</div><p class="note2">Чтобы после обжига получить кирпич 250 × 120 × 65 мм, сырец формуют размером ${n2(250*k,1)} × ${n2(120*k,1)} × ${n2(65*k,1)} мм (размер ÷ (1 − общая усадка)).</p>`;
+  const f=BFMT[$('bc_f').value],t=+$('bc_t').value,S=Math.max(0,num('bc_s')-num('bc_o'));
+  const perHalf=1/(((f[1]+10)/1000)*((f[3]+10)/1000)),n=perHalf*t*2*S,Tm={0.5:.12,1:.25,1.5:.38,2:.51}[t],mort=Math.max(0,S*Tm-n*f[1]*f[2]*f[3]/1e9);
+  $('bc_out').innerHTML=`<div class="cres mres">${res('Кирпича',n0(n*1.05),'шт с запасом 5 % ('+n0(n)+' без запаса)')+res('На 1 м² стены',n0(perHalf*t*2),'шт')+res('Раствора',n2(mort*1.05,2),'м³ (швы 10 мм)')}</div><p class="note2">Площадь кладки ${n2(S)} м² = стена минус проёмы. Объём кладки ${n2(S*Tm,2)} м³.</p>`;
+  window.__brick=`прочность: средняя ${n2(avg)} МПа, наименьшая ${n2(mn)} МПа, марка ${got?'М'+got[0]:'ниже М100'} (требуется М${req[0]}); водопоглощение ${n2(W)} %, плотность ${n0(rho)} кг/м³; усадка воздушная ${n2(air)} %, огневая ${n2(fire)} %`;
+}
+function brickInit(){brickCalc();$('m-brick').addEventListener('input',brickCalc);$('m-brick').addEventListener('change',brickCalc);$('bk_ai').onclick=()=>ask('Керамический кирпич, результаты лаборатории: '+window.__brick+'. Что в норме по ГОСТ 530, какие возможные причины отклонений и что изменить в технологии (сырьё, формовка, сушка, обжиг)?')}
+
+/* ================= 8. ПОЛИМЕРНЫЕ ИЗДЕЛИЯ ================= */
+const SHR={hd:['ПЭНД (полиэтилен низкого давления)',1.5,3],pp:['ПП (полипропилен)',1,2.5],pvc:['ПВХ жёсткий',0.1,0.5],ps:['Полимерпесчаная смесь',null,null]};
+function polyHTML(){return `<div class="card"><h2>Полимерные изделия</h2><p class="sub">Полимерпесчаная плитка и черепица, трубы, профили: состав смеси, входной контроль полимера, испытания образцов и усадка в форме.</p>
+<div class="mgrid2">
+<div class="msub"><h3>Состав полимерпесчаной смеси</h3><div class="mg2">${fld('pl_m','Масса замеса','кг',100)}${fld('pl_s','Песок (сухой)','%',75)}${fld('pl_p','Полимер (ПЭ / ПП)','%',24)}${fld('pl_c','Пигмент','%',1)}</div>${fld('pl_w','Масса одного изделия','кг',2.4)}<div id="pl_out"></div></div>
+<div class="msub"><h3>Показатель текучести расплава · ГОСТ 11645</h3><p class="sub">Входной контроль гранул или дроблёнки</p><div class="mg2">${fld('pm_m','Средняя масса отрезка','г',0.42)}${fld('pm_t','Интервал отсечения','с',30)}${fld('pm_a','По паспорту сырья: от','г/10 мин',6)}${fld('pm_b','до','г/10 мин',10)}</div><div id="pm_out"></div></div>
+<div class="msub"><h3>Испытания образцов · ГОСТ 11262 и 4650</h3><div class="mg2">${fld('pt_f','Сила при разрыве','Н',1650)}${fld('pt_b','Ширина рабочей части','мм',10)}${fld('pt_h','Толщина','мм',4)}${fld('pt_r','Требование по ТУ, не менее','МПа',20)}${fld('pt_1','Масса до выдержки в воде','г',25)}${fld('pt_2','Масса после 24 ч в воде','г',25.04)}</div>${fld('pt_wl','Допустимое водопоглощение по ТУ','%',0.5)}<div id="pt_out"></div></div>
+<div class="msub"><h3>Усадка изделия в форме</h3><div class="mg2">${fld('ps_f','Размер формы','мм',330)}${fld('ps_d','Размер изделия после остывания','мм',324.5)}</div>${sel('ps_k','Материал',Object.keys(SHR).map(k=>[k,SHR[k][0]]),'hd')}${fld('ps_n','Нужный размер изделия','мм',330)}<div id="ps_out"></div></div>
+</div>
+<div class="mbtns"><button class="go rp-o" id="pl_ai" style="margin:0;width:auto">Спросить ИИ о полимерных изделиях</button></div>
+<p class="pnote">Доли смеси — ориентир технологических карт для полимерпесчаных изделий, уточняйте по своему ТУ. Требования к прочности и водопоглощению задаются ТУ на изделие, поэтому вводятся вручную.</p></div>`}
+function polyCalc(){
+  const M=num('pl_m'),s=num('pl_s'),p=num('pl_p'),c=num('pl_c'),sum=s+p+c,wi=num('pl_w');
+  $('pl_out').innerHTML=`<div class="cres mres">${res('Песок',n2(M*s/100),'кг')+res('Полимер',n2(M*p/100),'кг')+res('Пигмент',n2(M*c/100,2),'кг')+res('Изделий из замеса',wi>0?n0(Math.floor(M/wi)):'—','шт')}</div><div class="mtiles">${tile(Math.abs(sum-100)<0.01,`Сумма долей ${n2(sum)} %${Math.abs(sum-100)<0.01?'':' — должна быть 100 %'}`)}${tile(p>=20&&p<=30,p<20?`Полимера ${n2(p)} %: связующего мало, изделие будет хрупким и пористым`:p>30?`Полимера ${n2(p)} %: перерасход, изделие сильнее деформируется на солнце`:`Полимера ${n2(p)} %: в обычном диапазоне 20–30 %`)}</div>`;
+  const mm=num('pm_m'),tt=num('pm_t'),a=num('pm_a'),b=num('pm_b'),mfr=mm*600/tt;
+  $('pm_out').innerHTML=`<div class="cres mres">${res('ПТР',n2(mfr,2),'г/10 мин')}</div><div class="mtiles">${tile(mfr>=a&&mfr<=b,mfr<a?`ПТР ниже паспорта (${n2(a)}–${n2(b)}): расплав густой, хуже заполняет форму`:mfr>b?`ПТР выше паспорта (${n2(a)}–${n2(b)}): возможна деструкция или другая марка сырья`:`ПТР в пределах паспорта ${n2(a)}–${n2(b)} г/10 мин`)}</div><p class="note2">ПТР = m · 600 / t, где m — масса отрезка, t — интервал отсечения в секундах.</p>`;
+  const sg=num('pt_f')/(num('pt_b')*num('pt_h')),rq=num('pt_r'),w1=num('pt_1'),w2=num('pt_2'),wa=(w2-w1)/w1*100,wl=num('pt_wl');
+  $('pt_out').innerHTML=`<div class="cres mres">${res('Прочность при растяжении',n2(sg),'МПа')+res('Водопоглощение',n2(wa,2),'% за 24 ч')}</div><div class="mtiles">${tile(sg>=rq,`Прочность ${n2(sg)} МПа ${sg>=rq?'≥':'<'} ${n2(rq)} МПа по ТУ`)}${tile(wa<=wl,`Водопоглощение ${n2(wa,2)} % ${wa<=wl?'≤':'>'} ${n2(wl,2)} % по ТУ`)}</div>`;
+  const F=num('ps_f'),D=num('ps_d'),sh=(F-D)/F*100,k=SHR[$('ps_k').value],need=num('ps_n');
+  $('ps_out').innerHTML=`<div class="cres mres">${res('Усадка',n2(sh,2),'%')+res('Размер формы под нужный',n2(need/(1-sh/100),1),'мм')}</div>${k[1]!=null?`<div class="mtiles">${tile(sh>=k[1]&&sh<=k[2],`Обычная усадка для материала «${k[0]}»: ${n2(k[1])}–${n2(k[2])} %`)}</div>`:`<p class="note2">Для наполненных смесей усадка зависит от доли песка — сравнивайте с эталонной партией.</p>`}`;
+  window.__poly=`смесь: песок ${n2(s)} %, полимер ${n2(p)} %, пигмент ${n2(c)} %; ПТР ${n2(mfr,2)} г/10 мин (паспорт ${n2(a)}–${n2(b)}); прочность при растяжении ${n2(sg)} МПа (ТУ ≥ ${n2(rq)}); водопоглощение ${n2(wa,2)} %; усадка ${n2(sh,2)} % (${k[0]})`;
+}
+function polyInit(){polyCalc();$('m-poly').addEventListener('input',polyCalc);$('m-poly').addEventListener('change',polyCalc);$('pl_ai').onclick=()=>ask('Производство полимерных (полимерпесчаных) изделий, результаты: '+window.__poly+'. Что в норме, какие риски и что поправить в рецептуре и режиме формования?')}
+
 /* ================= 6. СПРАВОЧНИК ГОСТ ================= */
 const GOST=[
 ['ГОСТ 7473-2010','Смеси бетонные. Технические условия','смесь','Классы смеси по подвижности (П1–П5) и жёсткости, требования к смеси и документ о качестве партии.'],
@@ -1603,10 +1638,17 @@ const GOST=[
 ['ГОСТ 28013-98','Растворы строительные. Общие технические условия','раствор','Марки раствора по прочности, подвижность, требования к кладочным и штукатурным растворам.'],
 ['ГОСТ 31359-2007','Бетоны ячеистые автоклавного твердения. Технические условия','изделия','Марки газобетона по плотности (D) и классы по прочности, требования к блокам.'],
 ['ГОСТ 17608-2017','Плиты бетонные тротуарные. Технические условия','изделия','Размеры, прочность, морозостойкость, истираемость тротуарной плитки.'],
-['ГОСТ 530-2012','Кирпич и камень керамические. Общие технические условия','изделия','Марки по прочности и морозостойкости, водопоглощение, допустимые дефекты.'],
+['ГОСТ 530-2012','Кирпич и камень керамические. Общие технические условия','кирпич','Марки по прочности и морозостойкости, водопоглощение, допустимые дефекты.'],
+['ГОСТ 8462-85','Материалы стеновые. Методы определения пределов прочности при сжатии и изгибе','кирпич','Как готовят образцы кирпича и камня, испытывают на прессе и считают прочность серии.'],
+['ГОСТ 7025-91','Кирпич и камни керамические и силикатные. Методы определения водопоглощения, плотности и контроля морозостойкости','кирпич','Насыщение образцов водой, расчёт водопоглощения и средней плотности, циклы замораживания.'],
+['ГОСТ 11262-2017','Пластмассы. Метод испытания на растяжение','полимеры','Образцы-лопатки, скорость растяжения, прочность и относительное удлинение при разрыве.'],
+['ГОСТ 4650-2014','Пластмассы. Методы определения водопоглощения','полимеры','Выдержка образцов в воде, взвешивание до и после, расчёт водопоглощения.'],
+['ГОСТ 11645-2021','Пластмассы. Методы определения показателя текучести расплава термопластов','полимеры','Как измеряют ПТР: температура, груз, отсечение отрезков, результат в г/10 мин.'],
+['ГОСТ 30673-2013','Профили поливинилхлоридные для оконных и дверных блоков. Технические условия','полимеры','Классы ПВХ-профилей по толщине стенок, ударная прочность, термостабильность, допуски.'],
+['ГОСТ 18599-2001','Трубы напорные из полиэтилена. Технические условия','полимеры','Марки полиэтилена, SDR, номинальное давление и испытания труб.'],
 ['СП 70.13330.2012','Несущие и ограждающие конструкции','монтаж','Производство бетонных работ, зимнее бетонирование, критическая прочность, уход за бетоном.']];
 function gostHTML(){return `<div class="card"><h2>Справочник ГОСТ</h2><p class="sub">Главные стандарты для технолога стройматериалов. Нажмите «Спросить ИИ», чтобы получить краткое объяснение требований.</p>
-<input class="num" id="gs_q" placeholder="Поиск: песок, прочность, 18105, раствор…" style="margin-bottom:10px"><div class="chips" id="gs_f">${['все','бетон','смесь','испытания','сырьё','раствор','изделия','монтаж'].map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${c}">${c}</button>`).join('')}</div>
+<input class="num" id="gs_q" placeholder="Поиск: песок, прочность, 18105, раствор…" style="margin-bottom:10px"><div class="chips" id="gs_f">${['все','бетон','кирпич','полимеры','смесь','испытания','сырьё','раствор','изделия','монтаж'].map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${c}">${c}</button>`).join('')}</div>
 <div id="gs_list" class="gs-list"></div><p class="pnote">Описания — краткий пересказ своими словами. Перед применением проверяйте действующую редакцию стандарта; в Казахстане ГОСТ действуют как межгосударственные стандарты наряду с СП/СН РК.</p></div>`}
 let GF='все';
 function gostCalc(){const q=($('gs_q').value||'').toLowerCase().trim();
@@ -1617,12 +1659,13 @@ function gostInit(){gostCalc();$('gs_q').addEventListener('input',gostCalc);
   $('gs_list').addEventListener('click',e=>{const b=e.target.closest('.gs-ai');if(!b)return;const g=GOST[+b.dataset.g];ask(`Кратко объясни ${g[0]} «${g[1]}»: что он регламентирует и 3–5 главных требований для технолога.`)})}
 
 /* ================= навигация модулей ================= */
-const MODS=[['lab','Лаборатория',labHTML,labInit],['raw','Входной контроль',rawHTML,rawInit],['mix','Составы',mixHTML,mixInit],['cur','Твердение и зима',curHTML,curInit],['stock','Склад',stHTML,stInit],['gost','Справочник ГОСТ',gostHTML,gostInit]];
+const MODS=[['lab','Лаборатория',labHTML,labInit],['raw','Входной контроль',rawHTML,rawInit],['mix','Составы',mixHTML,mixInit],['cur','Твердение и зима',curHTML,curInit],['brick','Кирпич',brickHTML,brickInit],['poly','Полимерные изделия',polyHTML,polyInit],['stock','Склад',stHTML,stInit],['gost','Справочник ГОСТ',gostHTML,gostInit]];
 const done={};
 function openMod(k){
   if(!MODS.find(m=>m[0]===k))k='lab';
   MODS.forEach(([id,,html,init])=>{const box=$('m-'+id);const on=id===k;box.classList.toggle('hid',!on);if(on&&!done[id]){box.innerHTML=html();done[id]=1;try{init()}catch(e){console.error(e)}}});
   [...$('mnav').children].forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+  window.__mod=k;window.__navMod&&__navMod();
   if(k==='stock'&&done.stock)stCalc();
 }
 window.tmOpenMod=k=>{window.showTab&&showTab('t7');setTimeout(()=>{openMod(k);window.scrollTo(0,0)},60)};
@@ -1637,30 +1680,82 @@ openMod('lab');
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 1. Кирпичики в шапке: их можно хватать и бросать ---------- */
-(function bricks(){
-  const cv=$('hmBricks');if(!cv)return;const g=cv.getContext('2d');let W=0,H=0,dpr=1;const B=[];let drag=null,last=null;
-  const COL=['#b5452b','#9c3f2a','#c2603f','#8a3522','#d0794f'];
-  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
-  function seed(){B.length=0;const n=W<600?7:13;for(let i=0;i<n;i++){B.push({x:W*.55+Math.random()*W*.42,y:Math.random()*H*.8,vx:(Math.random()-.5)*.6,vy:0,a:(Math.random()-.5)*.6,va:0,w:58,h:24,c:COL[i%COL.length]})}}
-  function hit(x,y){for(let i=B.length-1;i>=0;i--){const b=B[i],dx=x-b.x,dy=y-b.y,c=Math.cos(-b.a),s=Math.sin(-b.a),lx=dx*c-dy*s,ly=dx*s+dy*c;if(Math.abs(lx)<b.w/2+4&&Math.abs(ly)<b.h/2+4)return b}return null}
-  function pos(e){const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-  const host=cv.parentElement;
-  host.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;const p=pos(e),b=hit(p.x,p.y);if(!b)return;drag=b;last={...p,t:performance.now()};B.splice(B.indexOf(b),1);B.push(b);host.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault()});
-  host.addEventListener('pointermove',e=>{const p=pos(e);if(drag){const t=performance.now(),dt=Math.max(8,t-last.t);drag.vx=(p.x-last.x)/dt*16;drag.vy=(p.y-last.y)/dt*16;drag.x=p.x;drag.y=p.y;drag.va=drag.vx*.01;last={...p,t}}else{cv.style.cursor=hit(p.x,p.y)?'grab':''}});
-  const up=()=>{drag=null;cv.style.cursor=''};host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
-  function step(){
-    for(const b of B){if(b===drag)continue;b.vy+=.18;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.vx*=.995;b.va*=.98;
-      const fl=H-b.h/2-4;if(b.y>fl){b.y=fl;b.vy*=-.35;b.vx*=.85;b.va=(-(b.a%(Math.PI))*.08);if(Math.abs(b.vy)<.5)b.vy=0}
-      if(b.x<b.w/2){b.x=b.w/2;b.vx*=-.6}if(b.x>W-b.w/2){b.x=W-b.w/2;b.vx*=-.6}}
-    for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=40;if(d<m){const k=(m-d)/d*.5;if(a!==drag){a.x-=dx*k;a.y-=dy*k}if(b!==drag){b.x+=dx*k;b.y+=dy*k}}}
-    g.clearRect(0,0,W,H);
-    for(const b of B){g.save();g.translate(b.x,b.y);g.rotate(b.a);g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=10;g.shadowOffsetY=4;g.fillStyle=b.c;g.beginPath();g.roundRect(-b.w/2,-b.h/2,b.w,b.h,4);g.fill();g.shadowColor='transparent';
-      g.strokeStyle='rgba(255,220,200,.25)';g.lineWidth=1;g.stroke();g.fillStyle='rgba(0,0,0,.18)';g.fillRect(-b.w/2+6,-3,b.w-12,2);g.fillRect(-b.w/2+6,4,b.w-12,2);g.restore()}
-    if(!reduce)requestAnimationFrame(step)}
-  let SW=0;const ensure=()=>{size();if(W>0&&Math.abs(W-SW)>40){seed();SW=W}};
-  ensure();addEventListener('resize',ensure);step();
-  const v=new IntersectionObserver(es=>{if(es[0].isIntersecting){ensure();if(reduce)step()}});v.observe(cv);
+/* ---------- 1. Пресс-испытание образцов: бетон, кирпич, полимер ---------- */
+(function press(){
+  const box=$('prBox'),cv=$('prCv');if(!box||!cv)return;const g=cv.getContext('2d');
+  const out=$('prOut'),go=$('prGo');
+  const MAT={
+    c:{n:'Бетонный куб 150 мм',A:22500,base:33.5,sp:.08,ep:.22,end:.33,brittle:true,vis:.035,col:'#9b958e',dot:['#6f6a64','#c9c2b9','#857f78','#b8a48c'],
+      f:(x)=>x<=1?2*x-x*x:Math.max(.12,1-2.6*(x-1))},
+    b:{n:'Кирпич: две половинки 125 × 120 мм',A:15000,base:16.8,sp:.1,ep:.16,end:.23,brittle:true,vis:.035,col:'#b24a2e',dot:['#8e3620','#c9663f','#9f4128'],
+      f:(x)=>x<=1?1-Math.pow(1-x,1.6):Math.max(.06,1-4.2*(x-1))},
+    p:{n:'Полимерпесчаный образец 50 × 50 мм',A:2500,base:22,sp:.08,ep:2.2,end:7,brittle:false,vis:.2,col:'#7d3f2b',dot:['#d7b27a','#c79b5e','#5e2e1f'],
+      f:(x)=>(1-Math.exp(-x*1.6))*(1+.035*x)}
+  };
+  let key='c',T=null,raf=0,W=0,H=0,dpr=1,dots=[],cracks=[],chips=[];
+  const n2=(x,d=1)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+  function newTest(){const m=MAT[key],pk=m.base*(1-m.sp+2*m.sp*Math.random());
+    T={m,pk,e:0,u:0,done:false,peakAt:null,run:false};
+    dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.008+Math.random()*.03,c:m.dot[Math.random()*m.dot.length|0]}));
+    cracks=Array.from({length:m.brittle?5:0},(_,i)=>{let x=.2+Math.random()*.6,y=0;const pts=[[x,y]];while(y<1){y+=.08+Math.random()*.12;x+=(Math.random()-.5)*.22;x=Math.min(.95,Math.max(.05,x));pts.push([x,Math.min(1,y)])}return {pts,d:i*.12}});
+    chips=[];}
+  const sig=()=>T.pk*T.m.f(T.e/T.m.ep);
+  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);draw()}
+  function draw(){if(!W||!H||!T)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const m=T.m,narrow=W<430,pw=narrow?W*.42:W*.4,x0=10,base=H-18,top=14;
+    // --- пресс ---
+    const colW=Math.max(6,pw*.06),inner=pw-2*colW-12;
+    g.fillStyle='#3a2a24';g.fillRect(x0,top,pw,14);g.fillRect(x0,base,pw,10);
+    g.fillStyle='#4b3830';g.fillRect(x0+2,top+14,colW,base-top-14);g.fillRect(x0+pw-colW-2,top+14,colW,base-top-14);
+    const sw=Math.min(inner*.72,(base-top)*.55),sh0=key==='p'?sw*.9:sw,cx=x0+pw/2;
+    const prog=T.e/m.end,q=Math.min(.3,prog*m.vis*(m.brittle?1:1.4)),sh=sh0*(1-q),bw=sw*(1+(m.brittle?0:q*.9));
+    const sy=base-sh,sx=cx-bw/2;
+    // шток и плита
+    g.fillStyle='#6c5a50';g.fillRect(cx-sw*.12,top+14,sw*.24,sy-top-26);
+    g.fillStyle='#ff8a3d';g.fillRect(cx-sw*.62,sy-12,sw*1.24,12);
+    g.fillStyle='#2a1d18';g.fillRect(cx-sw*.62,base,sw*1.24,4);
+    // образец
+    g.save();g.beginPath();
+    if(m.brittle)g.rect(sx,sy,bw,sh);else{const bul=bw*q*.35;g.moveTo(cx-sw/2,sy);g.lineTo(cx+sw/2,sy);g.quadraticCurveTo(cx+sw/2+bul*2,sy+sh/2,cx+sw/2,base);g.lineTo(cx-sw/2,base);g.quadraticCurveTo(cx-sw/2-bul*2,sy+sh/2,cx-sw/2,sy)}
+    g.fillStyle=m.col;g.fill();g.clip();
+    for(const d of dots){g.fillStyle=d.c;g.beginPath();g.arc(sx+d.x*bw,sy+d.y*sh,d.r*sw,0,6.3);g.fill()}
+    if(key==='b'){g.fillStyle='#d8cbbd';g.fillRect(sx,sy+sh/2-1.5,bw,3)}
+    if(T.peakAt!=null&&m.brittle){const k=Math.min(1,(T.e/m.ep-1)*3);g.strokeStyle='rgba(20,10,8,.85)';g.lineWidth=1.6;
+      for(const c of cracks){const kk=Math.max(0,Math.min(1,(k-c.d)/.5));if(!kk)continue;g.beginPath();const n=Math.max(2,Math.round(c.pts.length*kk));
+        c.pts.slice(0,n).forEach(([px,py],i)=>{const X=sx+px*bw,Y=sy+py*sh;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}}
+    g.restore();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.strokeRect(sx,sy,bw,sh);
+    for(const p of chips){g.fillStyle=m.col;g.fillRect(p.x,p.y,p.s,p.s)}
+    // --- график ---
+    const gx=x0+pw+(narrow?30:42),gr=W-10,gt=top+22,gb=base-14,gw=gr-gx,gh=gb-gt;if(gw<60)return;
+    const smax=Math.ceil(m.base*1.25/5)*5;
+    g.strokeStyle='rgba(255,226,204,.12)';g.lineWidth=1;g.font='11px "IBM Plex Mono",monospace';g.fillStyle='#bba596';g.textAlign='right';g.textBaseline='middle';
+    for(let i=0;i<=4;i++){const y=gb-gh*i/4;g.beginPath();g.moveTo(gx,y);g.lineTo(gr,y);g.stroke();g.fillText(String(smax*i/4).replace('.',','),gx-5,y)}
+    g.textAlign='center';g.textBaseline='top';const nt=gw<200?2:4;for(let i=0;i<=nt;i++){const x=gx+gw*i/nt;g.textAlign=i===nt?'right':i?'center':'left';g.fillText(i?n2(m.end*i/nt,m.end<1?2:1):'0',x,gb+4)}
+    g.textAlign='left';g.fillStyle='#ffb27a';g.fillText('σ, МПа',gx,top);g.textAlign='right';g.fillText('ε, %',gr,top);
+    if(T.e>0){g.strokeStyle='#ff8a3d';g.lineWidth=2.4;g.beginPath();const N=120;
+      for(let i=0;i<=N;i++){const e=T.e*i/N,s=T.pk*m.f(e/m.ep),X=gx+gw*e/m.end,Y=gb-gh*Math.min(1,s/smax);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();
+      const s=sig(),X=gx+gw*T.e/m.end,Y=gb-gh*Math.min(1,s/smax);g.fillStyle='#fff';g.beginPath();g.arc(X,Y,3.5,0,6.3);g.fill();
+      if(T.peakAt!=null){const px=gx+gw*m.ep/m.end,py=gb-gh*T.pk/smax;g.setLineDash([3,3]);g.strokeStyle='rgba(255,226,204,.4)';g.beginPath();g.moveTo(px,py);g.lineTo(px,gb);g.stroke();g.setLineDash([])}
+      g.textAlign='right';g.textBaseline='top';g.fillStyle='#fbf1e6';g.font='600 13px "IBM Plex Mono",monospace';
+      g.fillText(`F = ${Math.round(s*m.A/1000)} кН`,gr-4,gt+4);g.fillText(`σ = ${n2(s)} МПа`,gr-4,gt+22)}
+  }
+  function result(){const m=T.m;let R=T.pk,t;
+    if(key==='c'){const B=[40,35,30,25,22.5,20,15,12.5,10].find(b=>R*.778>=b);t=`Разрушающая нагрузка <b>${Math.round(R*m.A/1000)} кН</b>, прочность <b>${n2(R)} МПа</b>. При коэффициенте вариации 13,5 % это примерно класс <b>${B?'B'+String(B).replace('.',','):'ниже B10'}</b> (B ≈ 0,778 · R).`}
+    else if(key==='b'){const M=[[300,30],[250,25],[200,20],[175,17.5],[150,15],[125,12.5],[100,10]].find(([,a])=>R>=a);t=`Разрушающая нагрузка <b>${Math.round(R*m.A/1000)} кН</b>, прочность <b>${n2(R)} МПа</b>: по одному образцу это уровень марки <b>${M?'М'+M[0]:'ниже М100'}</b>. Для марки по ГОСТ 530 нужны 5 образцов.`}
+    else{R=T.pk*m.f(m.end/m.ep);t=`Напряжение сжатия при деформации ${n2(m.end,0)} % — <b>${n2(R)} МПа</b>. Образец сплющился и раздался в стороны без трещин: у полимерного связующего пластичное разрушение, в отличие от хрупких бетона и кирпича. Для таких материалов прочность задают при заданной деформации.`}
+    out.innerHTML=t+` <button class="pr-ai" type="button">Спросить ИИ</button>`;
+    out.querySelector('.pr-ai').onclick=()=>window.tmAsk&&window.tmAsk(`Я испытал на сжатие образец «${m.n}»: прочность ${n2(R)} МПа${m.brittle?', хрупкое разрушение с трещинами':', пластичное разрушение без трещин'}. Объясни коротко, что показывает этот результат и от чего зависит прочность такого материала.`)}
+  function frame(now){if(!T.run)return;const dt=Math.min(50,now-T.t);T.t=now;
+    const before=T.e<T.m.ep;T.e=Math.min(T.m.end,T.e+T.m.end*dt/3200);
+    if(before&&T.e>=T.m.ep){T.peakAt=now;if(T.m.brittle){const m=T.m;for(let i=0;i<14;i++)chips.push({x:W*.2+Math.random()*W*.06,y:H*.6+Math.random()*H*.2,vx:(Math.random()-.5)*5,vy:-Math.random()*4,s:2+Math.random()*4})}}
+    for(const p of chips){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;if(p.y>H-20){p.y=H-20;p.vx*=.6;p.vy=0}}
+    draw();
+    if(T.e>=T.m.end){T.run=false;T.done=true;go.disabled=false;go.textContent='Испытать ещё раз';result();return}
+    raf=requestAnimationFrame(frame)}
+  function start(){cancelAnimationFrame(raf);newTest();T.run=true;T.t=performance.now();go.disabled=true;go.textContent='Идёт нагружение…';out.textContent=`${T.m.n}: плита давит с постоянной скоростью, график строится по ходу испытания.`;raf=requestAnimationFrame(frame)}
+  $('prS').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||(T&&T.run))return;key=b.dataset.s;[...$('prS').children].forEach(x=>x.classList.toggle('on',x===b));newTest();draw();go.textContent='Испытать образец';out.textContent=`${MAT[key].n}. Нажмите «Испытать образец».`});
+  go.onclick=start;
+  newTest();new ResizeObserver(size).observe(cv);size();
 })();
 
 /* ---------- 2. Счётчики и плавное появление ---------- */
@@ -1680,19 +1775,6 @@ document.querySelectorAll('#tab6 .tilt').forEach(c=>{
     c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-3px)`;c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')});
   c.addEventListener('pointerleave',()=>{c.style.transform=''});
 });
-
-/* ---------- 4. Живая лента отзывов: едет сама, тянется мышью и пальцем ---------- */
-(function reviews(){
-  const vp=$('rvVp'),tr=$('rvTr');if(!vp||!tr)return;
-  tr.innerHTML+=tr.innerHTML;let x=0,v=0,drag=false,lx=0,hover=false,half=0;
-  const meas=()=>{half=tr.scrollWidth/2};meas();addEventListener('resize',meas);
-  vp.addEventListener('pointerenter',()=>hover=true);vp.addEventListener('pointerleave',()=>{hover=false;drag=false});
-  vp.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;v=0;vp.setPointerCapture(e.pointerId);vp.classList.add('drag')});
-  vp.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;x+=d;v=d});
-  const end=()=>{drag=false;vp.classList.remove('drag')};vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
-  (function f(){if(!half)meas();if(!drag){x+=v;v*=.94;if(!hover&&Math.abs(v)<.3&&!reduce)x-=.45}
-    if(half){if(x<-half)x+=half;if(x>0)x-=half}tr.style.transform=`translateX(${x}px)`;requestAnimationFrame(f)})();
-})();
 
 /* ---------- 5. Мини-лаборатория: соберите замес перетаскиванием ---------- */
 (function mixer(){
@@ -1735,6 +1817,59 @@ document.querySelectorAll('#tab6 .tilt').forEach(c=>{
 })();
 
 sync();update();
+</script>
+<script>
+/* ---------- быстрый старт: текстура кирпича без 3D-библиотеки, кнопки заставки работают сразу ---------- */
+(function(){
+function shade(hex,v){const n=parseInt(hex.slice(1),16);const c=[n>>16&255,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x+v))));return `rgb(${c[0]},${c[1]},${c[2]})`}
+function lcg(seed){let r=seed%2147483647;if(r<=0)r+=2147483646;return()=>{r=r*16807%2147483647;return r/2147483647}}
+function mkNoise(seed){const r=lcg(seed),N=64,G=new Float32Array(N*N);for(let i=0;i<G.length;i++)G[i]=r();
+  const sm=t=>t*t*(3-2*t);
+  const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=sm(x-xi),fy=sm(y-yi),x0=((xi%N)+N)%N,y0=((yi%N)+N)%N,x1=(x0+1)%N,y1=(y0+1)%N;
+    const a=G[y0*N+x0],b=G[y0*N+x1],c=G[y1*N+x0],d=G[y1*N+x1];return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy};
+  return (x,y)=>n(x,y)*.55+n(x*2.1,y*2.1)*.3+n(x*4.3,y*4.3)*.15;}
+function brickCanvas(base,mortar,seed,bump){
+  const SZ=720,K=1.5,c=document.createElement('canvas');c.width=c.height=SZ;const g=c.getContext('2d');
+  const rnd=lcg(seed),bw=120,bh=40,gap=6,jit=()=>(rnd()-.5)*2;
+  const m=document.createElement('canvas');m.width=m.height=SZ;const mg=m.getContext('2d');
+  mg.fillStyle='#000';mg.fillRect(0,0,SZ,SZ);mg.fillStyle='#fff';
+  g.scale(K,K);mg.scale(K,K);
+  g.fillStyle=mortar;g.fillRect(0,0,480,480);
+  const tint=[];
+  for(let row=0;row<12;row++){const off=row%2?bw/2:0;
+    for(let i=-1;i<=4;i++){const x=i*bw+off+gap/2,y=row*bh+gap/2,w=bw-gap,h=bh-gap,v=(rnd()-.5)*46,burn=rnd();
+      const e=1.3,P=[[x+jit()*e,y+jit()*e],[x+w*.5+jit(),y+jit()*.8],[x+w+jit()*e,y+jit()*e],[x+w+jit()*.8,y+h*.5+jit()],[x+w+jit()*e,y+h+jit()*e],[x+w*.5+jit(),y+h+jit()*.8],[x+jit()*e,y+h+jit()*e],[x+jit()*.8,y+h*.5+jit()]];
+      if(rnd()<.35){const k=Math.floor(rnd()*4)*2;P[k][0]+=(k<4?1:-1)*(2+rnd()*3);P[k][1]+=(k%4?-1:1)*(1+rnd()*2.5)}
+      for(const ctx of [g,mg]){ctx.beginPath();P.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()}
+      g.fillStyle=bump?shade('#b0b0b0',v*.3):shade(base,v);g.fill();mg.fill();
+      if(!bump){
+        g.save();g.beginPath();P.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.clip();
+        const ns=1+Math.floor(rnd()*3);
+        for(let q=0;q<ns;q++){g.fillStyle=`rgba(${rnd()<.6?'30,12,8':'210,150,100'},${.08+rnd()*.14})`;g.beginPath();g.ellipse(x+rnd()*w,y+rnd()*h,10+rnd()*34,3+rnd()*8,0,0,6.3);g.fill()}
+        if(burn>.7){g.fillStyle='rgba(25,10,8,.25)';g.fillRect(x,y,w,h*.35)}
+        g.restore();
+        g.lineWidth=1.1;g.strokeStyle='rgba(255,230,200,.22)';g.beginPath();g.moveTo(P[0][0]+1,P[0][1]+1);g.lineTo(P[2][0]-1,P[2][1]+1);g.stroke();
+        g.strokeStyle='rgba(0,0,0,.32)';g.beginPath();g.moveTo(P[6][0]+1,P[6][1]-.5);g.lineTo(P[4][0]-1,P[4][1]-.5);g.stroke();
+      }
+    }}
+  const img=g.getImageData(0,0,SZ,SZ),d=img.data,md=mg.getImageData(0,0,SZ,SZ).data,N1=mkNoise(seed+3),N2=mkNoise(seed+11),r2=lcg(seed*7+1);
+  for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){const i=(y*SZ+x)*4,isB=md[i]>127;
+    const big=N1(x/38,y/38)-.5,fine=N2(x/3.2,y/3.2)-.5,mid=N1(x/11+9,y/11+4)-.5;
+    let f=isB?1+big*.34+mid*.18+fine*.26:1+big*.18+fine*.5+mid*.1;
+    const sp=r2();
+    if(isB&&sp<.014)f*=.5; else if(sp>.992)f*=1.28; else if(!isB&&sp<.05)f*=.78;
+    if(bump&&!isB)f*=.38;
+    d[i]=Math.max(0,Math.min(255,d[i]*f));d[i+1]=Math.max(0,Math.min(255,d[i+1]*f));d[i+2]=Math.max(0,Math.min(255,d[i+2]*f));}
+  g.setTransform(1,0,0,1,0,0);g.putImageData(img,0,0);
+  const r3=lcg(seed+99);
+  for(let k=0;k<(bump?260:150);k++){const px=r3()*SZ,py=r3()*SZ,pr=.8+r3()*2.2;
+    g.fillStyle=bump?'rgba(0,0,0,.7)':'rgba(25,10,6,.55)';g.beginPath();g.ellipse(px,py,pr,pr*.8,0,0,6.3);g.fill();
+    if(!bump){g.fillStyle='rgba(255,225,190,.18)';g.beginPath();g.ellipse(px+.4,py+pr*.7,pr*.8,pr*.4,0,0,6.3);g.fill()}}
+  return c;
+}
+try{const bc=brickCanvas('#8f3a27','#a89a8c',4242,false);window.__brickURL=bc.toDataURL('image/jpeg',.82);window.dispatchEvent(new Event('brickurl'))}catch(e){}
+document.querySelectorAll('#hero [data-a]').forEach(b=>b.onclick=()=>window.showTab&&showTab(b.dataset.a==='how'?'t3':'t6'));
+})();
 </script>
 <!-- ===== TechMaster AI: чат-ассистент ===== -->
 <style>
@@ -1849,20 +1984,25 @@ sync();update();
 <!-- ===== /чат-ассистент ===== -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+/* 3D-заставка: только на компьютере и только после загрузки страницы, чтобы сайт открывался быстро */
+const __desk=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let THREE=null,RoomEnvironment=null;
+if(__desk){try{
+  [THREE,{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]);
+}catch(e){THREE=null}}
 
 const $=id=>document.getElementById(id);
 const hero=$('hero');
 const goTab=k=>{if(window.showTab)window.showTab(k)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer=null;
-if(!reduce){try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){renderer=null}}
+if(!reduce&&THREE){try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){renderer=null}}
 
 if(!renderer){
+  hero.classList.remove('gl-wait');
   hero.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>goTab(b.dataset.a==='how'?'t3':'t6'));
 }else{
-  hero.classList.add('gl');
+  hero.classList.add('gl');hero.classList.remove('gl-wait');
   run();
 }
 
@@ -1930,7 +2070,6 @@ function brickCanvas(base,mortar,seed,bump){
 }
 function mkTex(c,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t}
 const PAL={nav:['#33231e','#5f544c'],A:['#8f3a27','#a89a8c'],B:['#8a5e1f','#ab9f8a'],C:['#573026','#8e8176'],D:['#7d2f31','#a6978d'],E:['#34495c','#8d969c']};
-try{const bc=brickCanvas('#8f3a27','#a89a8c',4242,false);window.__brickURL=bc.toDataURL('image/jpeg',.82);window.dispatchEvent(new Event('brickurl'))}catch(e){}
 const bumpTex=mkTex(brickCanvas('','',7,true),false);
 const brickTex={};let n0=0;for(const k in PAL)brickTex[k]=mkTex(brickCanvas(PAL[k][0],PAL[k][1],977*(++n0)+13,false),true);
 
@@ -2012,7 +2151,7 @@ function drawPage(){
   g.letterSpacing='0px';
   const ss=Math.max(14,portrait?16*TS:25*TS);g.font=fnt(ss,500);g.fillStyle='rgba(255,244,232,.95)';
   const s1=y2+hs*.52;
-  const sub=portrait?['Состав бетона, контроль партии','и причины дефектов. Формулы считают,','ИИ разбирает, технолог решает.']:['Состав бетона, контроль партии и причины дефектов.','Формулы считают, ИИ разбирает, технолог решает.'];
+  const sub=portrait?['Бетон, кирпич, полимерные изделия:','составы, контроль, причины дефектов.','Формулы считают, ИИ разбирает.']:['Бетон, кирпич, полимеры: составы, контроль, дефекты.','Формулы считают, ИИ разбирает, технолог решает.'];
   sub.forEach((t,i)=>{g.fillText(t,L,s1+i*ss*1.5);g.fillText(t,L,s1+i*ss*1.5)});
   const by=s1+sub.length*ss*1.5+ss*.6,bwid=Math.max(196,222*TS),bhei=Math.max(40,46*TS);
   btns.clear();
