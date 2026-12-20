@@ -408,6 +408,72 @@ body.bt-hide #app>*:not(.tabs){transition:opacity .2s ease,transform .2s ease,fi
 .mx-hint{color:#ffd7b8;font-size:15px;margin:0;padding:14px;border:1px dashed rgba(255,138,61,.5);border-radius:12px}
 @media(max-width:900px){.mx{grid-template-columns:1fr}.mx-ings{grid-template-columns:1fr 1fr}}
 #scrollBar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#ff8a3d,#ffd08a);z-index:500;pointer-events:none}
+/* ================= ОДНОСТРАНИЧНЫЙ МОУШН-САЙТ ================= */
+body{background:#0b0908}
+body:not(.pg) #app,#app{display:block!important}
+/* меню */
+.onav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:2px;padding:12px max(16px,calc((100vw - 1180px)/2));overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:linear-gradient(rgba(11,9,8,.7),rgba(11,9,8,0));transition:background .35s,box-shadow .35s,padding .35s}
+.onav::-webkit-scrollbar{display:none}
+.onav.solid{background:rgba(18,11,9,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,226,204,.12);padding-top:7px;padding-bottom:7px}
+.onav .tab{flex:none;white-space:nowrap;border:0!important;margin:0!important;background:none;color:#eadccf;font:inherit;font-size:14.5px;font-weight:600;padding:9px 13px;border-radius:999px;cursor:pointer;transition:color .25s,background .25s}
+.onav .tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.onav .tab.on{color:#1b1210;background:#ff8a3d}
+.onav .tab.brand{width:auto!important;margin-right:auto!important;padding-left:0;color:#fff!important;font-size:16px;background:none!important}
+.onav .tab.aitab{color:#ffb27a}
+@media(max-width:760px){.onav{padding:8px 12px}.onav .tab{font-size:13.5px;padding:8px 11px}.onav .tab.brand{margin-right:10px!important;font-size:15px}}
+/* заставка */
+#hero.mh{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#0b0908;display:flex;align-items:center;color:#f6ede3}
+#hcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero.mh::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(85% 75% at 22% 55%,rgba(11,9,8,.93),rgba(11,9,8,.6) 58%,rgba(11,9,8,.2)),linear-gradient(transparent 70%,#0b0908)}
+@media(max-width:760px){#hero.mh::before{background:linear-gradient(rgba(11,9,8,.35),rgba(11,9,8,.82) 30%,rgba(11,9,8,.9) 70%,#0b0908)}}
+.mh-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:88px max(20px,4vw) 80px}
+.mh .hk{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffb27a}
+.mh h1{font-size:clamp(46px,9.2vw,124px);line-height:.94;letter-spacing:-.045em;margin:16px 0 22px;font-weight:700;color:#fbf1e6}
+.mh-l{display:block;overflow:hidden;padding-bottom:.08em}
+.mh-l>span{display:inline-block;transform:translateY(108%);animation:mhUp 1.05s cubic-bezier(.16,1,.3,1) .1s forwards}
+.mh-l.acc{color:#ff9d5c}.mh-l.acc>span{animation-delay:.25s}
+.mh .hk,.mh-p,.mh-b,.mh-m{opacity:0;animation:mhFade .9s cubic-bezier(.16,1,.3,1) forwards}
+.mh-p{animation-delay:.55s}.mh-b{animation-delay:.7s}.mh-m{animation-delay:.85s}
+@keyframes mhUp{to{transform:none}}
+@keyframes mhFade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mh-p{max-width:580px;font-size:clamp(16px,1.6vw,19px);color:#ecdccd;line-height:1.55;margin:0 0 28px}
+.mh-b{display:flex;flex-wrap:wrap;gap:12px}
+.mh-b .go{width:auto;margin:0;padding:15px 26px;border-radius:12px;font-size:16px}
+.mh-b .go2{border:2px solid #ff8a3d;background:rgba(20,10,8,.55);color:#ffd7b8;padding:13px 22px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:background .25s}
+.mh-b .go2:hover{background:rgba(255,138,61,.15)}
+.mh-m{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.mh-m button{background:rgba(255,226,204,.08);border:1px solid rgba(255,226,204,.24);color:#f1e2d4;border-radius:999px;padding:8px 15px;font:inherit;font-size:13.5px;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.mh-m button:hover{border-color:#ff8a3d;color:#fff;background:rgba(255,138,61,.12)}
+.mh-s{position:absolute;z-index:2;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#d9c3b0;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;opacity:0;animation:mhFade 1s ease 1.4s forwards}
+.mh-s i{width:22px;height:34px;border:2px solid rgba(255,226,204,.5);border-radius:12px;position:relative}
+.mh-s i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#ff8a3d;animation:mhDot 1.6s infinite}
+@keyframes mhDot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-height:640px){.mh-s{display:none}}
+/* секции */
+#app{padding-top:24px!important}
+.psec{scroll-margin-top:62px;padding:22px 0 14px}
+#s-main{padding-top:8px}
+.sh{display:flex;align-items:flex-end;gap:18px;margin:30px 0 22px;padding-bottom:16px;border-bottom:1px solid rgba(255,226,204,.14);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#ff8a3d;transition:width 1.1s cubic-bezier(.16,1,.3,1) .25s}
+.sh.in::after{width:140px}
+.sh-n{font:600 clamp(36px,5vw,64px)/.9 'IBM Plex Mono',monospace;color:transparent;-webkit-text-stroke:1.5px rgba(255,138,61,.8);opacity:0;transform:translateX(-24px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.sh h2.sh-t{margin:0;font-size:clamp(28px,4.4vw,54px);line-height:1.04;letter-spacing:-.03em;overflow:hidden;color:#fff;text-shadow:none!important;padding-bottom:.06em}
+.sh-t span{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.16,1,.3,1) .08s}
+.sh p{margin:8px 0 0;color:#dcc9b9;font-size:15px;opacity:0;transform:translateY(10px);transition:opacity .7s ease .35s,transform .7s ease .35s}
+.sh.in .sh-n,.sh.in p{opacity:1;transform:none}.sh.in .sh-t span{transform:none}
+@media(max-width:560px){.sh{gap:12px;margin:22px 0 16px}.sh p{font-size:14px}}
+.rvx{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .95s cubic-bezier(.16,1,.3,1)}
+.rvx.in{opacity:1;transform:none}
+.rvx .rvx{opacity:1;transform:none}
+#s-brick .mod>.card>h2:first-child,#s-poly .mod>.card>h2:first-child,#tab2>.card:first-child>h2,#tab7>.card:first-child>h2,#tab7>.card:first-child>.sub,#tab4>.card:first-child>h2{display:none}
+/* бегущая строка */
+.mq{overflow:hidden;margin:26px calc(-1*max(18px,(100vw - 1120px)/2)) 6px;border-top:1px solid rgba(255,226,204,.14);border-bottom:1px solid rgba(255,226,204,.14);background:rgba(255,138,61,.07);padding:15px 0;position:relative;z-index:1}
+.mq-t{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font:600 clamp(18px,2.4vw,28px)/1 'Golos Text',system-ui,sans-serif;color:#f6e6d8;white-space:nowrap;letter-spacing:-.01em;padding-right:44px;display:inline-flex;align-items:center;gap:44px}
+.mq span:nth-child(3n+2){color:transparent;-webkit-text-stroke:1px #ff9d5c}
+.mq span::after{content:"";width:9px;height:9px;border-radius:2px;background:#ff8a3d;transform:rotate(45deg);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rvx,.sh-n,.sh p,.sh-t span,.mh-l>span,.mh .hk,.mh-p,.mh-b,.mh-m,.mh-s{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.mq-t{animation:none}}
 </style>
 <script>
 /* TechMaster AI: ИИ (Google Gemini) через серверную функцию Netlify; в claude.ai — Claude */
@@ -430,74 +496,22 @@ window.tmSample=async function(){
   return null;
 };
 </script>
-<script>if(matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(const u of['https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/environments/RoomEnvironment.js']){const l=document.createElement('link');l.rel='modulepreload';l.href=u;l.crossOrigin='anonymous';document.head.appendChild(l)}}</script>
 </head>
 <body>
-<div id="ld" role="status" aria-label="Загрузка">
-<div class="ldin">
-<div class="ldlogo"><i></i>TechMaster AI</div>
-<div class="ldwall" id="ldw"></div>
-<div class="ldbar"><u id="ldb"></u></div>
-<div class="ldt"><span id="ldc">Замешиваем раствор</span><b id="ldp">0%</b></div>
-</div>
-</div>
-<script>
-/* Экран загрузки: только на компьютере при открытии заставки, держится, пока 3D-стена не готова */
-(function(){
-  const L=document.getElementById('ld'),desk=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const onIntro=!location.hash||location.hash==='#home';
-  if(!desk||!onIntro){L.remove();window.__ld={set(){},finish(){}};return}
-  const W=document.getElementById('ldw'),B=[],C=['#9c3f2a','#8a3524','#a8472f','#7d2f22','#b0533a','#93402b'];
-  for(let r=0;r<5;r++){const row=r%2?[[0,14],...[0,1,2,3,4,5].map(c=>[18+c*36,32]),[234,14]]:[0,1,2,3,4,5,6].map(c=>[c*36,32]);
-    row.forEach(([x,w],c)=>{const b=document.createElement('i');b.style.left=x+'px';b.style.width=w+'px';b.style.bottom=(r*16)+'px';b.style.background=C[(r*5+c*3)%C.length];W.appendChild(b);B.push(b)})}
-  const T=['Замешиваем раствор','Кладём кирпичи','Выравниваем по уровню','Проверяем по ГОСТ','Почти готово'];
-  let tgt=10,cur=0,done=false,t0=performance.now(),lt=t0,hid=false;
-  const P=document.getElementById('ldp'),Bar=document.getElementById('ldb'),Cap=document.getElementById('ldc');
-  function hide(){if(hid)return;hid=true;L.classList.add('out');
-    try{const tm=window.__tm;if(tm&&tm.enter&&(!location.hash||location.hash==='#home'))tm.enter()}catch(e){}
-    setTimeout(()=>L.remove(),1000)}
-  window.__ld={set(v){tgt=Math.max(tgt,v)},finish(){if(done)return;tgt=100;done=true}};
-  function tick(now){
-    const creep=Math.min(90,10+(now-t0)/35);if(!done)tgt=Math.max(tgt,Math.min(creep,tgt+0.25));
-    const dt=now-lt;lt=now;cur+=(tgt-cur)*(1-Math.exp(-dt/(done?70:140)));if(tgt-cur<.5)cur=tgt;
-    const v=Math.round(cur);P.textContent=v+'%';Bar.style.width=v+'%';Cap.textContent=T[Math.min(T.length-1,Math.floor(v/20.5))];
-    const n=Math.round(B.length*v/100);B.forEach((b,i)=>b.classList.toggle('on',i<n));
-    if(done&&cur>=100){setTimeout(hide,250);return}
-    requestAnimationFrame(tick)}
-  requestAnimationFrame(tick);
-  document.addEventListener('DOMContentLoaded',()=>__ld.set(30));
-  window.addEventListener('brickurl',()=>__ld.set(45));
-  window.addEventListener('tm3d-lib',()=>__ld.set(75));
-  window.addEventListener('tm3d',()=>__ld.finish());
-  setTimeout(()=>__ld.finish(),7000);
-})();
-</script>
-<section id="hero">
-<script>(function(){if(matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('hero');h.classList.add('gl-wait');setTimeout(()=>h.classList.remove('gl-wait'),4000)}})()</script>
-<div class="hfb">
-<div class="hwall" aria-hidden="true"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i><i style="--d:16"></i><i style="--d:17"></i></div>
+<nav class="onav" id="onav" aria-label="Разделы сайта"><button class="tab brand" id="t0" type="button"><i></i>TechMaster AI</button><button class="tab" id="t6" type="button">Главная</button><button class="tab" id="t1" type="button">Бетон</button><button class="tab" id="tbk" type="button">Кирпич</button><button class="tab" id="tpl" type="button">Полимеры</button><button class="tab" id="t7" type="button">Модули</button><button class="tab" id="t4" type="button">Калькулятор</button><button class="tab" id="t2" type="button">Диагностика</button><button class="tab aitab" id="t5" type="button">ИИ-консультант</button><button class="tab" id="t3" type="button">Методика</button><button class="tab" id="tm" type="button">Команда</button></nav>
+<section id="hero" class="mh">
+<canvas id="hcv" aria-hidden="true"></canvas>
+<div class="mh-in">
 <div class="hk">ИИ для технолога стройматериалов</div>
-<h1>Считаем <span>по кирпичику.</span></h1>
-<p>Бетон, керамический кирпич и полимерные изделия: составы, контроль партии и причины дефектов. Формулы считают, ИИ разбирает, технолог решает.</p>
-<div class="hb"><button class="go" data-a="demo">Перейти на сайт</button><button class="go2" id="heroAi" type="button">Спросить ИИ-консультанта</button><button class="lnk" data-a="how">Как это работает</button></div>
+<h1><span class="mh-l"><span>Считаем</span></span><span class="mh-l acc"><span>по кирпичику.</span></span></h1>
+<p class="mh-p">Бетон, керамический кирпич и полимерные изделия: составы, испытания, контроль партии и причины дефектов. Формулы считают, ИИ объясняет, технолог решает.</p>
+<div class="mh-b"><button class="go" data-go="t1" type="button">Начать расчёт</button><button class="go2" id="heroAi" type="button">Спросить ИИ-консультанта</button></div>
+<div class="mh-m"><button type="button" data-go="t1">Бетон</button><button type="button" data-go="tbk">Кирпич</button><button type="button" data-go="tpl">Полимеры</button></div>
 </div>
-<div class="defs" id="defs" aria-hidden="true">
-<h2>Расчёт состава в пяти терминах.</h2>
-<p><b>В/Ц.</b> Водоцементное отношение: масса воды к массе цемента. Чем оно ниже, тем плотнее и прочнее бетон, но тем труднее смесь укладывать.</p>
-<p><b>Водопотребность.</b> Сколько воды нужно на 1 м³ смеси при заданной подвижности. Зависит от крупности щебня и от добавок.</p>
-<p><b>Подвижность.</b> Класс П1–П5 по осадке конуса. Показывает, насколько смесь течёт при укладке и вибрации.</p>
-<p><b>Влажность заполнителей.</b> Вода в песке и щебне. Её вычитают из воды затворения, иначе фактическое В/Ц уйдёт вверх.</p>
-<p><b>Класс прочности.</b> B25 означает гарантированную прочность на сжатие около 25 МПа в возрасте 28 суток.</p>
-</div>
-<button class="back" id="back" tabindex="-1">← Назад</button>
+<button class="mh-s" type="button" data-go="t6" aria-label="Листать вниз"><span>Листайте</span><i></i></button>
 </section>
-<div class="band"></div>
-<div class="wrap" id="app">
-<div class="apph">TechMaster AI</div>
-<div class="tabs"><button class="tab brand" id="t0"><i></i>TechMaster AI</button><button class="tab" id="t6">Главная</button><button class="tab on" id="t1">Бетон</button><button class="tab" id="tbk" type="button">Кирпич</button><button class="tab" id="tpl" type="button">Полимеры</button><button class="tab" id="t7">Модули</button><button class="tab" id="t4">Калькулятор</button><button class="tab" id="t2">Диагностика</button><button class="tab aitab" id="t5" type="button">ИИ-консультант</button><button class="tab ln" id="t3"> Методика</button></div>
-
-<div id="tab6" class="hid">
-<section class="card hm-hero">
+<main class="wrap" id="app">
+<section id="s-main" class="psec"><div id="tab6"><section class="card hm-hero">
 <div class="hm-top"><div class="hm-txt">
 <div class="hm-k">ИИ-ассистент инженера-технолога</div>
 <h1>Помощник технолога стройматериалов — от сырья до паспорта качества</h1>
@@ -511,68 +525,9 @@ window.tmSample=async function(){
 <div><b data-count="24">24</b><span>стандартов в справочнике ГОСТ</span></div>
 <div><b>0</b><span>регистраций: открыл и работаешь</span></div>
 </div>
-</section>
-
-<h2 class="hm-h rv">Основные разделы</h2>
-<div class="hm-grid rv">
-<button class="card hm-s tilt" data-go="t1"><i>01</i><b>Расчёт и контроль партии</b><span>Состав на 1 м³ и на партию, прогноз прочности, графики, ИИ-анализ и отчёт.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="t4"><i>02</i><b>Калькулятор материалов</b><span>В/Ц, расход на партию, объём бетона, прочность по В/Ц — с единицами и пояснением.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="t2"><i>03</i><b>Диагностика дефектов</b><span>Бетон и ЖБИ, плитка, кирпич, газоблок, сухие смеси, полимерные изделия: причины, проверка, меры.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="ai"><i>04</i><b>ИИ-консультант</b><span>Короткие ответы с цифрами и ГОСТ, кнопки «Объясни проще» и «Подробнее».</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="t3"><i>05</i><b>Методика</b><span>Какие формулы и нормы использует сайт и где их ограничения.</span><u>Открыть →</u></button>
-</div>
-
-<h2 class="hm-h rv">Модули технолога</h2>
-<div class="hm-grid hm-grid3 rv">
-<button class="card hm-s tilt" data-go="m:lab"><i>Лаборатория</i><b>Испытание кубов и паспорт качества</b><span>Прочность серий по ГОСТ 10180, оценка партии по ГОСТ 18105, документ о качестве в один клик.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:raw"><i>Сырьё</i><b>Входной контроль</b><span>Модуль крупности песка, лещадность щебня, цемент и вода — сравнение с ГОСТ.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:mix"><i>Составы</i><b>Раствор, влажность, добавки</b><span>Кладочный раствор М50–М200, пересчёт состава на влажность, дозировка добавок.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:cur"><i>Твердение</i><b>Зима и пропарка</b><span>Набор прочности по температуре, критическая прочность, режим пропарки ЖБИ.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:brick"><i>Кирпич</i><b>Керамический кирпич</b><span>Прочность и марка по ГОСТ 530, водопоглощение, плотность, усадка глины, расход на кладку.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:poly"><i>Полимеры</i><b>Полимерные изделия</b><span>Состав полимерпесчаной смеси, ПТР сырья, прочность и водопоглощение образцов, усадка в форме.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:stock"><i>Склад</i><b>Потребность в материалах</b><span>План выпуска по классам → сколько цемента, песка и щебня нужно и что докупить.</span><u>Открыть →</u></button>
-<button class="card hm-s tilt" data-go="m:gost"><i>ГОСТ</i><b>Справочник с ИИ</b><span>24 главных стандарта по бетону, кирпичу и полимерам с поиском и объяснением от ИИ.</span><u>Открыть →</u></button>
-</div>
-
-<h2 class="hm-h rv">Попробуйте: соберите замес <small>перетащите материалы в бетономешалку</small></h2>
-<div class="card mx rv" id="mxBox">
-<div class="mx-ings">
-<button class="mx-ing" data-k="c"><i class="ic-bag"></i><b>Цемент</b><span>мешок 50 кг</span></button>
-<button class="mx-ing" data-k="w"><i class="ic-w"></i><b>Вода</b><span>ведро 10 л</span></button>
-<button class="mx-ing" data-k="s"><i class="ic-s"></i><b>Песок</b><span>ведро 15 кг</span></button>
-<button class="mx-ing" data-k="g"><i class="ic-g"></i><b>Щебень</b><span>ведро 20 кг</span></button>
-</div>
-<div class="mx-mid"><div class="mx-drum" id="mxDrum"><div class="mx-fill" id="mxFill"></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#ff8a3d" stroke-width="5"/><path d="M100 8 L100 192 M8 100 L192 100" stroke="rgba(255,138,61,.35)" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="#ff8a3d"/></svg></div><div class="mx-list" id="mxList"></div></div>
-<div class="mx-res"><div id="mxOut"></div><div class="mbtns"><button class="chip" id="mxReset">Начать заново</button><button class="chip" id="mxAsk">Спросить ИИ про мой замес</button></div><p class="pnote">Учебная модель: цемент 42,5, формула Боломея–Скрамтаева. Настоящий состав считайте в «Расчёте бетона».</p></div>
-</div>
-
-<h2 class="hm-h rv">Как это работает</h2>
-<div class="hm-steps rv">
-<div class="card"><i>1</i><b>Вы вводите данные</b><span>Класс бетона, объём, цемент, подвижность и факт партии: осадку конуса, прочность 7 сут, температуру.</span></div>
-<div class="card"><i>2</i><b>Формулы считают</b><span>Метод абсолютных объёмов и формула Боломея–Скрамтаева дают состав и прогноз прочности сразу.</span></div>
-<div class="card"><i>3</i><b>ИИ разбирает</b><span>Google Gemini называет причины отклонений, предлагает корректировку и дописывает отчёт.</span></div>
-</div>
-
-<div class="hm-two">
-<div class="card"><h2>Для кого</h2><ul class="hm-list"><li><b>Инженер-технолог</b> бетонного завода, завода ЖБИ, кирпичного завода или цеха полимерных изделий</li><li><b>Лаборант</b> — проверка партии и отчёт</li><li><b>Мастер участка</b> — быстрый расчёт материалов</li><li><b>Студент</b> строительной специальности</li></ul></div>
-<div class="card"><h2>Почему результату можно доверять</h2><ul class="hm-list"><li>Цифры состава считают <b>формулы</b>, а не ИИ</li><li>Проверка идёт по <b>ГОСТ</b>: 7473, 10180, 18105, 27006 для бетона, 530 и 8462 для кирпича, 11262 и 11645 для полимеров</li><li>ИИ только объясняет и предлагает, решает <b>технолог</b></li><li>Отчёт напоминает: состав подтверждается <b>лабораторно</b></li></ul></div>
-</div>
-
-
-<h2 class="hm-h rv">Команда TechMasterAI · ИСМУК-25-1</h2>
-<div class="hm-team rv">
-<div class="card"><i>ЗА</i><b>Зейлен Айкерім</b><span>Капитан: координация, сроки, сдача этапов</span></div>
-<div class="card"><i>АЕ</i><b>Акылжан Ерәлі</b><span>Разработчик: сайт, расчёты, сервер</span></div>
-<div class="card"><i>ЖД</i><b>Жора Дулат</b><span>ИИ-инженер и аналитик: промпты, анализ</span></div>
-<div class="card"><i>ҮН</i><b>Үсенбай Назерке</b><span>Дизайнер и спикер: дизайн, презентация</span></div>
-</div>
-
-<footer class="card hm-foot">
-<div><b>TechMaster AI</b><span>Учебный проект по курсу «Основы искусственного интеллекта», 2026.</span></div>
-<div><span>Код проекта: <a href="https://github.com/akylzhane4-hub/TechMaster-AI" target="_blank" rel="noopener">GitHub</a></span><span>Результаты ориентировочные, состав подтверждается лабораторными испытаниями.</span></div>
-</footer>
-</div>
-
+</section></div></section>
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Бетон и ЖБИ</span><span>Керамический кирпич</span><span>Полимерные изделия</span><span>ГОСТ 530</span><span>ГОСТ 10180</span><span>ГОСТ 11262</span><span>Пресс-испытание</span><span>ИИ-консультант</span><span>Паспорт качества</span><span>Входной контроль</span><span>Бетон и ЖБИ</span><span>Керамический кирпич</span><span>Полимерные изделия</span><span>ГОСТ 530</span><span>ГОСТ 10180</span><span>ГОСТ 11262</span><span>Пресс-испытание</span><span>ИИ-консультант</span><span>Паспорт качества</span><span>Входной контроль</span></div></div>
+<section id="s-concrete" class="psec"><header class="sh"><span class="sh-n">01</span><div><h2 class="sh-t"><span>Бетон</span></h2><p>Состав на 1 м³ и на партию, прогноз прочности, контроль и технологический отчёт</p></div></header>
 <div id="tab1">
 <div class="lab">
 <div class="ctl">
@@ -678,28 +633,20 @@ window.tmSample=async function(){
 </div>
 </div>
 
-<div id="tab2" class="hid">
-<div class="card">
-<h2>Диагностика дефектов </h2>
-<p class="sub">Выберите продукцию, опишите дефект, ИИ назовёт причины, способ проверки и меры.</p>
-<label class="l">Вид продукции</label><div class="chips" id="pt"></div>
-<label class="l">Описание дефекта и условий</label>
-<textarea id="dd" rows="4">Мелкие трещины сеткой появились через 3 дня после заливки плиты. Температура воздуха +32 °C, плиту не укрывали и не увлажняли.</textarea>
-<button class="go" id="dgo"> Найти причины с ИИ</button>
-</div>
-<div class="card ai hid" id="dc">
-<h2>Заключение ИИ <span class="tag" id="dmode">ИИ</span></h2>
-<div class="steps" id="dstp"></div>
-<div id="dout"></div>
-</div>
-</div>
-
-<div id="tab7" class="hid">
+</section>
+<section id="s-brick" class="psec"><header class="sh"><span class="sh-n">02</span><div><h2 class="sh-t"><span>Керамический кирпич</span></h2><p>Марка по прочности, водопоглощение, плотность, усадка глины и расход на кладку</p></div></header>
+<div id="m-brick" class="mod"></div></section>
+<section id="s-poly" class="psec"><header class="sh"><span class="sh-n">03</span><div><h2 class="sh-t"><span>Полимерные изделия</span></h2><p>Состав полимерпесчаной смеси, ПТР сырья, испытания образцов и усадка в форме</p></div></header>
+<div id="m-poly" class="mod"></div></section>
+<section id="s-mods" class="psec"><header class="sh"><span class="sh-n">04</span><div><h2 class="sh-t"><span>Модули технолога</span></h2><p>Лаборатория, входной контроль, составы, твердение, склад и справочник ГОСТ</p></div></header>
+<div id="tab7">
 <div class="card"><h2>Модули технолога</h2><p class="sub">Бетон, керамический кирпич и полимерные изделия: всё, что технолог делает за смену, от приёмки сырья до паспорта качества партии.</p><div class="chips mnav" id="mnav"></div></div>
-<div id="m-lab" class="mod"></div><div id="m-raw" class="mod hid"></div><div id="m-mix" class="mod hid"></div><div id="m-cur" class="mod hid"></div><div id="m-brick" class="mod hid"></div><div id="m-poly" class="mod hid"></div><div id="m-stock" class="mod hid"></div><div id="m-gost" class="mod hid"></div>
+<div id="m-lab" class="mod"></div><div id="m-raw" class="mod hid"></div><div id="m-mix" class="mod hid"></div><div id="m-cur" class="mod hid"></div><div id="m-stock" class="mod hid"></div><div id="m-gost" class="mod hid"></div>
 </div>
 
-<div id="tab4" class="hid">
+</section>
+<section id="s-calc" class="psec"><header class="sh"><span class="sh-n">05</span><div><h2 class="sh-t"><span>Калькулятор</span></h2><p>Быстрые расчёты с единицами измерения и пояснением</p></div></header>
+<div id="tab4">
 <div class="card calc">
 <h2>Калькулятор строительных материалов</h2>
 <p class="sub">Выберите вид расчёта и введите данные. У каждого поля подписана единица измерения, под результатом есть пояснение, откуда он получился.</p>
@@ -718,6 +665,53 @@ window.tmSample=async function(){
 </div>
 </div>
 
+</section>
+<section id="s-diag" class="psec"><header class="sh"><span class="sh-n">06</span><div><h2 class="sh-t"><span>Диагностика дефектов</span></h2><p>Опишите дефект, ИИ назовёт причины, проверку и меры</p></div></header>
+<div id="tab2">
+<div class="card">
+<h2>Диагностика дефектов </h2>
+<p class="sub">Выберите продукцию, опишите дефект, ИИ назовёт причины, способ проверки и меры.</p>
+<label class="l">Вид продукции</label><div class="chips" id="pt"></div>
+<label class="l">Описание дефекта и условий</label>
+<textarea id="dd" rows="4">Мелкие трещины сеткой появились через 3 дня после заливки плиты. Температура воздуха +32 °C, плиту не укрывали и не увлажняли.</textarea>
+<button class="go" id="dgo"> Найти причины с ИИ</button>
+</div>
+<div class="card ai hid" id="dc">
+<h2>Заключение ИИ <span class="tag" id="dmode">ИИ</span></h2>
+<div class="steps" id="dstp"></div>
+<div id="dout"></div>
+</div>
+</div>
+
+</section>
+<section id="s-try" class="psec"><header class="sh"><span class="sh-n">07</span><div><h2 class="sh-t"><span>Попробуйте сами</span></h2><p>Соберите замес и посмотрите, как устроен расчёт</p></div></header>
+
+<div class="card mx rv" id="mxBox">
+<div class="mx-ings">
+<button class="mx-ing" data-k="c"><i class="ic-bag"></i><b>Цемент</b><span>мешок 50 кг</span></button>
+<button class="mx-ing" data-k="w"><i class="ic-w"></i><b>Вода</b><span>ведро 10 л</span></button>
+<button class="mx-ing" data-k="s"><i class="ic-s"></i><b>Песок</b><span>ведро 15 кг</span></button>
+<button class="mx-ing" data-k="g"><i class="ic-g"></i><b>Щебень</b><span>ведро 20 кг</span></button>
+</div>
+<div class="mx-mid"><div class="mx-drum" id="mxDrum"><div class="mx-fill" id="mxFill"></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#ff8a3d" stroke-width="5"/><path d="M100 8 L100 192 M8 100 L192 100" stroke="rgba(255,138,61,.35)" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="#ff8a3d"/></svg></div><div class="mx-list" id="mxList"></div></div>
+<div class="mx-res"><div id="mxOut"></div><div class="mbtns"><button class="chip" id="mxReset">Начать заново</button><button class="chip" id="mxAsk">Спросить ИИ про мой замес</button></div><p class="pnote">Учебная модель: цемент 42,5, формула Боломея–Скрамтаева. Настоящий состав считайте в «Расчёте бетона».</p></div>
+</div>
+
+<h2 class="hm-h rv">Как это работает</h2>
+<div class="hm-steps rv">
+<div class="card"><i>1</i><b>Вы вводите данные</b><span>Класс бетона, объём, цемент, подвижность и факт партии: осадку конуса, прочность 7 сут, температуру.</span></div>
+<div class="card"><i>2</i><b>Формулы считают</b><span>Метод абсолютных объёмов и формула Боломея–Скрамтаева дают состав и прогноз прочности сразу.</span></div>
+<div class="card"><i>3</i><b>ИИ разбирает</b><span>Google Gemini называет причины отклонений, предлагает корректировку и дописывает отчёт.</span></div>
+</div>
+
+<div class="hm-two">
+<div class="card"><h2>Для кого</h2><ul class="hm-list"><li><b>Инженер-технолог</b> бетонного завода, завода ЖБИ, кирпичного завода или цеха полимерных изделий</li><li><b>Лаборант</b> — проверка партии и отчёт</li><li><b>Мастер участка</b> — быстрый расчёт материалов</li><li><b>Студент</b> строительной специальности</li></ul></div>
+<div class="card"><h2>Почему результату можно доверять</h2><ul class="hm-list"><li>Цифры состава считают <b>формулы</b>, а не ИИ</li><li>Проверка идёт по <b>ГОСТ</b>: 7473, 10180, 18105, 27006 для бетона, 530 и 8462 для кирпича, 11262 и 11645 для полимеров</li><li>ИИ только объясняет и предлагает, решает <b>технолог</b></li><li>Отчёт напоминает: состав подтверждается <b>лабораторно</b></li></ul></div>
+</div>
+
+
+</section>
+<section id="s-method" class="psec"><header class="sh"><span class="sh-n">08</span><div><h2 class="sh-t"><span>Методика</span></h2><p>Что считает формула, а что делает ИИ</p></div></header>
 <div id="tab3" class="card">
 <h2> Методика: что считает формула, а что ИИ</h2>
 <p class="sub">Расчёт воспроизводим, ИИ не придумывает цифры состава.</p>
@@ -734,8 +728,23 @@ window.tmSample=async function(){
 
 
 
-<footer>TechMaster AI · учебный прототип. Расчёты ориентировочные и не заменяют лабораторный подбор состава.</footer>
+</section>
+<section id="s-team" class="psec"><header class="sh"><span class="sh-n">09</span><div><h2 class="sh-t"><span>Команда</span></h2><p>TechMasterAI · ИСМУК-25-1</p></div></header>
+
+<div class="hm-team rv">
+<div class="card"><i>ЗА</i><b>Зейлен Айкерім</b><span>Капитан: координация, сроки, сдача этапов</span></div>
+<div class="card"><i>АЕ</i><b>Акылжан Ерәлі</b><span>Разработчик: сайт, расчёты, сервер</span></div>
+<div class="card"><i>ЖД</i><b>Жора Дулат</b><span>ИИ-инженер и аналитик: промпты, анализ</span></div>
+<div class="card"><i>ҮН</i><b>Үсенбай Назерке</b><span>Дизайнер и спикер: дизайн, презентация</span></div>
 </div>
+
+<footer class="card hm-foot">
+<div><b>TechMaster AI</b><span>Учебный проект по курсу «Основы искусственного интеллекта», 2026.</span></div>
+<div><span>Код проекта: <a href="https://github.com/akylzhane4-hub/TechMaster-AI" target="_blank" rel="noopener">GitHub</a></span><span>Результаты ориентировочные, состав подтверждается лабораторными испытаниями.</span></div>
+</footer></section>
+<footer>TechMaster AI · учебный прототип. Расчёты ориентировочные и не заменяют лабораторный подбор состава.</footer>
+</main>
+
 
 <script>
 window.addEventListener('brickurl',()=>{const u=`url(${window.__brickURL})`;document.querySelectorAll('.band').forEach(b=>{b.style.backgroundImage=u;b.style.backgroundSize='240px 240px';b.style.backgroundBlendMode='normal'});const a=document.getElementById('app');if(a){a.style.backgroundImage=u;a.style.backgroundSize='360px 360px';a.style.backgroundColor='#4a342b';a.style.backgroundBlendMode='normal'}});
@@ -1286,94 +1295,8 @@ $('dlrep').onclick=async()=>{
   a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);done();
 };
 
-// tabs
-const TABS={t6:'tab6',t1:'tab1',t7:'tab7',t2:'tab2',t3:'tab3',t4:'tab4'};
-const ROUTE={t6:'main',t1:'calc',t7:'modules',t2:'diag',t3:'method',t4:'tools'},BACKR={main:'t6',calc:'t1',modules:'t7',diag:'t2',method:'t3',tools:'t4'};
-let curK=undefined;const ORD={null:0,t6:1,t1:2,t7:3,t4:4,t2:5,t3:6};
-function applyRoute(k){
-  document.body.classList.toggle('pg',!!k);
-  Object.keys(TABS).forEach(t=>{$(TABS[t]).classList.toggle('hid',t!==k);$(t).classList.toggle('on',t===k)});
-  setTimeout(()=>window.__navMod&&__navMod(),0);
-  window.scrollTo(0,0);
-  if(!k&&window.__tm&&window.__tm.enter)window.__tm.enter();
-  setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(k==='t1'&&window.CORE)CORE.resize()},40);
-}
-/* ===== brick transition: scatter, then assemble into the chosen page ===== */
-const BT=(()=>{
-  const cv=document.createElement('canvas');cv.id='bt';document.body.appendChild(cv);const g=cv.getContext('2d');
-  let T=null,W=0,H=0,dpr=1,B=[],busy=false,pend=null;
-  function buildTex(){if(T||!window.__brickURL)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width*2;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.drawImage(im,im.width,0);T=c};im.src=window.__brickURL}
-  window.addEventListener('brickurl',buildTex);
-  const bw=90,bh=30;
-  function grid(){W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;B=[];
-    const rows=Math.ceil(H/bh)+1,cols=Math.ceil(W/bw)+1;
-    for(let r=0;r<rows;r++)for(let c=-1;c<=cols;c++){const hx=c*bw+(r%2?bw/2:0),hy=r*bh;if(hx>W+bw)continue;
-      B.push({hx:hx+bw/2,hy:hy+bh/2,sx:(((hx%360)+360)%360)*2,sy:(r%12)*60,rnd:Math.random(),rnd2:Math.random()})}}
-  function scatterPos(b,ox,oy){const a=Math.atan2(b.hy-oy,b.hx-ox)+(b.rnd-.5)*.7,d=Math.hypot(W,H)*(.8+b.rnd2*.5);
-    return {x:b.hx+Math.cos(a)*d,y:b.hy+Math.sin(a)*d+200*b.rnd,r:(b.rnd-.5)*5,s:.35+b.rnd2*.9}}
-  const eIn=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eOutBack=t=>{const c=.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-  function drawBrick(b,x,y,r,s){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);
-    if(T)g.drawImage(T,b.sx,b.sy,180,60,-bw/2,-bh/2,bw,bh);else{g.fillStyle='#7f3625';g.fillRect(-bw/2,-bh/2,bw,bh);g.strokeStyle='#a89a8c';g.lineWidth=3;g.strokeRect(-bw/2,-bh/2,bw,bh)}
-    g.fillStyle='rgba(20,10,8,.38)';g.fillRect(-bw/2,-bh/2,bw,bh);
-    if(r!==0){g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;g.strokeRect(-bw/2,-bh/2,bw,bh)}
-    g.restore()}
-  // mode: 'tab' | 'fromHome' | 'toHome'
-  function play(mode,ox,oy,swap){
-    if(busy){pend=swap;return}
-    busy=true;pend=swap;if(mode==='tab')window.scrollTo(0,0);grid();buildTex();
-    const hideContent=mode!=='fromHome';
-    if(hideContent)document.body.classList.add('bt-hide');
-    cv.style.opacity='1';cv.style.display='block';
-    const S0=hideContent?200:0,SD=520,SDel=220,scat=mode!=='fromHome';
-    const A0=scat?S0+SD+SDel+40:120,AD=scat?620:760,ADel=scat?320:380;
-    const maxD=Math.hypot(W,H);
-    B.forEach(b=>{b.sc=scatterPos(b,ox,oy);b.ds=Math.hypot(b.hx-ox,b.hy-oy)/maxD*SDel;b.da=(1-b.hy/H)*ADel*.8+b.rnd*ADel*.25});
-    const t0=performance.now();let swapped=false;
-    let maxDa=0;B.forEach(b=>{if(b.da>maxDa)maxDa=b.da});
-    const endA=mode==='toHome'?A0:A0+AD+maxDa+30;let tEnd=0;
-    function frame(now){
-      const t=now-t0;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-      const bgA=scat?Math.min(1,Math.max(0,(t-S0)/60)):(u0=>u0*u0*(3-2*u0))(Math.min(1,t/700));g.fillStyle=`rgba(30,19,15,${bgA})`;g.fillRect(0,0,W,H);
-      if(t>=S0||!scat){
-        for(const b of B){let x,y,r,s;
-          if(scat&&t<A0){const u=Math.min(1,Math.max(0,(t-S0-b.ds)/SD)),e=eIn(u);x=b.hx+(b.sc.x-b.hx)*e;y=b.hy+(b.sc.y-b.hy)*e;r=b.sc.r*e;s=1+(b.sc.s-1)*e}
-          else if(mode!=='toHome'){const u=Math.min(1,Math.max(0,(t-A0-b.da)/AD)),e=eOutBack(u),k=1-e;x=b.hx+(b.sc.x-b.hx)*k;y=b.hy+(b.sc.y-b.hy)*k;r=b.sc.r*k;s=1+(b.sc.s-1)*k}
-          else continue;
-          if(x<-200||x>W+200||y<-200||y>H+200)continue;drawBrick(b,x,y,r,s)}
-      }
-      if(!swapped&&t>=endA){swapped=true;tEnd=t;const f=pend;pend=null;f&&f();document.body.classList.remove('bt-hide');cv.style.opacity='0'}
-      if(swapped&&t-tEnd>560){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);cv.style.display='none';busy=false;if(pend){const f=pend;pend=null;f()}return}
-      requestAnimationFrame(frame)}
-    requestAnimationFrame(frame);
-  }
-  return {play,get busy(){return busy}};
-})();
-
-let lastPt=null;document.addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY]},true);
-function render(k){
-  if(k===curK)return;const first=curK===undefined,prev=curK,dir=(ORD[k]||0)>=(ORD[prev]||0)?'fwd':'back';curK=k;
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.dataset.dir=dir;
-  const pop=()=>{const el=k?$(TABS[k]):null;if(el){el.classList.remove('pgin');void el.offsetWidth;el.classList.add('pgin')}};
-  if(first||rm){applyRoute(k);return}
-  if(matchMedia('(max-width:760px),(pointer:coarse)').matches){applyRoute(k);pop();return}
-  const [ox,oy]=lastPt||[innerWidth/2,innerHeight/2];lastPt=null;
-  if(prev===null&&k){const tm=window.__tm;let wait=0;if(tm&&tm.out&&tm.mode==='idle'){tm.out();wait=700}else if(tm&&tm.mode==='out')wait=350;
-    setTimeout(()=>BT.play('fromHome',ox,oy,()=>{applyRoute(k);pop()}),wait);return}
-  BT.play(k?'tab':'toHome',ox,oy,()=>{applyRoute(k);pop()});
-}
-function showTab(k){const h=k?'#'+ROUTE[k]:'';if((location.hash||'')===h){render(k);return}
-  try{location.hash=h||'#home'}catch(e){render(k)}}
-function fromHash(){render(BACKR[(location.hash||'').slice(1)]||null)}
-window.addEventListener('hashchange',fromHash);
-window.showTab=showTab;
-$('t0').onclick=()=>showTab(null);
-$('tbk').onclick=()=>window.tmOpenMod&&tmOpenMod('brick');$('tpl').onclick=()=>window.tmOpenMod&&tmOpenMod('poly');
-window.__navMod=()=>{const m=curK==='t7'?window.__mod:null;$('tbk').classList.toggle('on',m==='brick');$('tpl').classList.toggle('on',m==='poly');$('t7').classList.toggle('on',curK==='t7'&&m!=='brick'&&m!=='poly')};
-Object.keys(TABS).forEach(k=>$(k).onclick=()=>showTab(k));
-$('t7').onclick=()=>window.tmOpenMod&&tmOpenMod(['brick','poly'].includes(window.__mod)?'lab':(window.__mod||'lab'));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='ai'){window.tmOpenChat&&window.tmOpenChat()}else if(g.startsWith('m:')){window.tmOpenMod&&window.tmOpenMod(g.slice(2))}else showTab(g)});
-fromHash();
+window.showTab=window.showTab||function(){};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="ai"){window.tmOpenChat&&window.tmOpenChat()}else if(g.startsWith("m:")){window.tmOpenMod&&window.tmOpenMod(g.slice(2))}else window.showTab(g)});
 
 // diagnostics
 const FB={concrete:['Быстрое испарение воды и отсутствие ухода','Избыток воды или цемента, повышенная усадка','Перепад температур в раннем возрасте'],
@@ -1714,15 +1637,17 @@ function gostInit(){gostCalc();$('gs_q').addEventListener('input',gostCalc);
 /* ================= навигация модулей ================= */
 const MODS=[['lab','Лаборатория',labHTML,labInit],['raw','Входной контроль',rawHTML,rawInit],['mix','Составы',mixHTML,mixInit],['cur','Твердение и зима',curHTML,curInit],['brick','Кирпич',brickHTML,brickInit],['poly','Полимерные изделия',polyHTML,polyInit],['stock','Склад',stHTML,stInit],['gost','Справочник ГОСТ',gostHTML,gostInit]];
 const done={};
+const SOLO=['brick','poly'];
+SOLO.forEach(id=>{const m=MODS.find(x=>x[0]===id),box=$('m-'+id);if(m&&box){box.innerHTML=m[2]();try{m[3]()}catch(e){console.error(e)}}});
 function openMod(k){
+  if(SOLO.includes(k)){window.__goSec&&__goSec('s-'+k);return}
   if(!MODS.find(m=>m[0]===k))k='lab';
-  MODS.forEach(([id,,html,init])=>{const box=$('m-'+id);const on=id===k;box.classList.toggle('hid',!on);if(on&&!done[id]){box.innerHTML=html();done[id]=1;try{init()}catch(e){console.error(e)}}});
+  MODS.filter(m=>!SOLO.includes(m[0])).forEach(([id,,html,init])=>{const box=$('m-'+id);const on=id===k;box.classList.toggle('hid',!on);if(on&&!done[id]){box.innerHTML=html();done[id]=1;try{init()}catch(e){console.error(e)}}});
   [...$('mnav').children].forEach(b=>b.classList.toggle('on',b.dataset.m===k));
-  window.__mod=k;window.__navMod&&__navMod();
   if(k==='stock'&&done.stock)stCalc();
 }
-window.tmOpenMod=k=>{window.showTab&&showTab('t7');setTimeout(()=>{openMod(k);window.scrollTo(0,0)},60)};
-$('mnav').innerHTML=MODS.map(([id,t])=>`<button class="chip" data-m="${id}">${t}</button>`).join('');
+window.tmOpenMod=k=>{openMod(k);if(!SOLO.includes(k))window.__goSec&&__goSec('s-mods')};
+$('mnav').innerHTML=MODS.filter(m=>!SOLO.includes(m[0])).map(([id,t])=>`<button class="chip" data-m="${id}">${t}</button>`).join('');
 $('mnav').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)openMod(b.dataset.m)});
 openMod('lab');
 })();
@@ -1813,7 +1738,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 2. Счётчики и плавное появление ---------- */
 (function reveal(){
-  const els=document.querySelectorAll('#tab6 .rv');
+  const els=document.querySelectorAll('.rv');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   els.forEach(e=>io.observe(e));
   const cnt=document.querySelectorAll('#tab6 [data-count]');
@@ -1921,8 +1846,80 @@ function brickCanvas(base,mortar,seed,bump){
   return c;
 }
 try{const bc=brickCanvas('#8f3a27','#a89a8c',4242,false);window.__brickURL=bc.toDataURL('image/jpeg',.82);window.dispatchEvent(new Event('brickurl'))}catch(e){}
-try{document.getElementById('hero').style.setProperty('--brick',`url(${window.__brickURL})`)}catch(e){}
-document.querySelectorAll('#hero [data-a]').forEach(b=>b.onclick=()=>window.showTab&&showTab(b.dataset.a==='how'?'t3':'t6'));
+})();
+</script>
+<script>
+/* ===== Заставка: кирпичная стена складывается при загрузке и разлетается при прокрутке (одинаково на всех устройствах) ===== */
+(function(){
+  const hero=document.getElementById('hero'),cv=document.getElementById('hcv');if(!hero||!cv||!cv.getContext)return;
+  const g=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAL=[['#8f3a27',.30],['#7d3123',.22],['#a1462e',.18],['#6b2a1f',.14],['#b5552f',.08],['#c86b3a',.05],['#3a2620',.03]];
+  let W=0,H=0,dpr=1,bw=0,bh=0,B=[],spr=[],t0=0,raf=0,scrollP=0,px=-1e4,py=-1e4,built=false;
+  function pick(r){let a=0;for(let i=0;i<PAL.length;i++){a+=PAL[i][1];if(r<a)return i}return 0}
+  function rnd(s){return ()=>{s=(s*16807)%2147483647;return s/2147483647}}
+  function sprites(){spr=PAL.map(([c],k)=>{const s=document.createElement('canvas'),w=Math.ceil(bw*dpr),h=Math.ceil(bh*dpr);s.width=w;s.height=h;const x=s.getContext('2d'),r=rnd(97+k*31);
+    x.fillStyle=c;x.fillRect(0,0,w,h);
+    for(let i=0;i<w*h/60;i++){x.fillStyle=r()<.5?'rgba(0,0,0,.16)':'rgba(255,220,190,.08)';x.fillRect(r()*w,r()*h,1+r()*2*dpr,1+r()*2*dpr)}
+    const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,230,210,.18)');gr.addColorStop(.25,'rgba(255,230,210,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=gr;x.fillRect(0,0,w,h);
+    return s})}
+  function layout(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    bw=Math.max(46,Math.min(92,W/15));bh=bw*.34;const gap=Math.max(3,bw*.05);
+    sprites();B=[];const rows=Math.ceil(H/(bh+gap))+1,cols=Math.ceil(W/(bw+gap))+2,rg=rnd(1234);
+    for(let y=0;y<rows;y++)for(let c=-1;c<cols;c++){const x=c*(bw+gap)+(y%2?-(bw+gap)/2:0),yy=H-(y+1)*(bh+gap)+gap;
+      const rr=rg();B.push({x,y:yy,s:pick(rg()),d:y*.07+rr*.35+(x/W)*.15,ax:(rg()-.5)*2,ay:-.4-rg()*.9,rot:(rg()-.5)*1.6,lift:0})}
+    draw(performance.now())}
+  const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3)*(1-t*0);
+  const bounce=t=>{if(t<=0)return 0;if(t>=1)return 1;const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+  function draw(now){const T=reduce?99:(now-t0)/1000;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    let moving=false;const sp=scrollP,ss=sp*sp;
+    for(const b of B){let k=reduce?1:bounce((T-b.d)/.7);if(k<1)moving=true;if(k<=0)continue;
+      let x=b.x,y=b.y-(1-k)*(H*.6+80),a=0,al=Math.min(1,k*3);
+      if(sp>0){x+=b.ax*W*.35*ss;y+=b.ay*H*.9*ss;a=b.rot*ss*2.2;al*=1-Math.max(0,sp-.55)/.45}
+      const dx=x+bw/2-px,dy=y+bh/2-py,dd=dx*dx+dy*dy,R=bw*2.2;b.lift+=((dd<R*R?(1-Math.sqrt(dd)/R):0)-b.lift)*.2;if(b.lift>.01)moving=true;
+      if(al<=0)continue;g.globalAlpha=al;
+      if(a||b.lift>.01){g.save();g.translate(x+bw/2,y+bh/2-b.lift*bh*.5);g.rotate(a);g.drawImage(spr[b.s],-bw/2,-bh/2,bw,bh);if(b.lift>.01){g.fillStyle=`rgba(255,138,61,${b.lift*.55})`;g.fillRect(-bw/2,-bh/2,bw,bh)}g.restore()}
+      else g.drawImage(spr[b.s],x,y,bw,bh)}
+    g.globalAlpha=1;
+    if(!built&&T>3.2){built=true;hero.classList.add('built')}
+    return moving}
+  function loop(now){raf=0;if(draw(now))kick()}
+  function kick(){if(!raf&&vis)raf=requestAnimationFrame(loop)}
+  let vis=true;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(hero);
+  addEventListener('scroll',()=>{const p=Math.min(1,Math.max(0,window.scrollY/(H*.9||1)));if(Math.abs(p-scrollP)>.002){scrollP=p;kick()}},{passive:true});
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;kick()});
+  hero.addEventListener('pointerleave',()=>{px=py=-1e4;kick()});
+  let rw=0;new ResizeObserver(()=>{const w=hero.clientWidth;if(Math.abs(w-rw)>2||!B.length){rw=w;layout();kick()}else{const h=hero.clientHeight;if(Math.abs(h-H)>80){layout();kick()}}}).observe(hero);
+  t0=performance.now();layout();kick();
+})();
+
+/* ===== Одна страница: навигация по секциям, подсветка активного раздела, появление блоков при прокрутке ===== */
+(function(){
+  const $=id=>document.getElementById(id),nav=$('onav');
+  const SEC={t6:'s-main',t1:'s-concrete',tbk:'s-brick',tpl:'s-poly',t7:'s-mods',t4:'s-calc',t2:'s-diag',t3:'s-method',tm:'s-team'};
+  const go=id=>{const el=$(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+  window.showTab=k=>{if(!k){window.scrollTo({top:0,behavior:'smooth'});return}go(SEC[k]||'s-main')};
+  window.__goSec=go;
+  Object.keys(SEC).forEach(k=>{const b=$(k);if(b)b.onclick=()=>window.showTab(k)});
+  const brand=$('t0');if(brand)brand.onclick=()=>window.showTab(null);
+  // активный пункт меню
+  const links=Object.keys(SEC).map(k=>[$(k),$(SEC[k])]).filter(([b,s])=>b&&s);
+  function act(){const y=innerHeight*.35;let cur=null;for(const [b,s] of links){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=b}
+    links.forEach(([b])=>b.classList.toggle('on',b===cur));
+    if(cur&&cur!==act.last){act.last=cur;const nr=nav.getBoundingClientRect(),br=cur.getBoundingClientRect();if(br.left<nr.left||br.right>nr.right)nav.scrollTo({left:cur.offsetLeft-20,behavior:'smooth'})}
+    nav.classList.toggle('solid',window.scrollY>40)}
+  let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;act()})}},{passive:true});addEventListener('resize',act);act();
+  // появление: заголовки секций и карточки
+  const els=[...document.querySelectorAll('.sh, #app .card, .mq, .rv')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  els.forEach(e=>{if(!e.classList.contains('rv')&&!e.classList.contains('sh'))e.classList.add('rvx')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+  // старые ссылки вида #calc, #modules и т. п.
+  const OLD={main:'s-main',calc:'s-concrete',modules:'s-mods',tools:'s-calc',diag:'s-diag',method:'s-method'};
+  const h=(location.hash||'').slice(1);if(OLD[h])setTimeout(()=>go(OLD[h]),60);
+  if(window.CORE&&CORE.resize)setTimeout(()=>CORE.resize(),100);
 })();
 </script>
 <!-- ===== TechMaster AI: чат-ассистент ===== -->
@@ -2036,457 +2033,6 @@ document.querySelectorAll('#hero [data-a]').forEach(b=>b.onclick=()=>window.show
 })();
 </script>
 <!-- ===== /чат-ассистент ===== -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script type="module">
-/* 3D-заставка: только на компьютере и только после загрузки страницы, чтобы сайт открывался быстро */
-const __desk=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let THREE=null,RoomEnvironment=null;
-if(__desk){try{
-  [THREE,{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]);
-}catch(e){THREE=null}}
-dispatchEvent(new Event('tm3d-lib'));
 
-const $=id=>document.getElementById(id);
-const hero=$('hero');
-const goTab=k=>{if(window.showTab)window.showTab(k)};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer=null;
-if(!reduce&&THREE){try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){renderer=null}}
-
-if(!renderer){
-  hero.classList.remove('gl-wait');dispatchEvent(new Event('tm3d'));
-  hero.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>goTab(b.dataset.a==='how'?'t3':'t6'));
-}else{
-  hero.classList.add('gl');hero.classList.remove('gl-wait');
-  run();
-}
-
-function run(){
-const cv=renderer.domElement;hero.prepend(cv);
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.setClearColor(0x0b0908,1);
-const scene=new THREE.Scene();
-const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-scene.environmentIntensity=.42;
-const camera=new THREE.PerspectiveCamera(30,1,10,30000);
-const key=new THREE.DirectionalLight(0xe6ecff,2.4);scene.add(key);
-const block=new THREE.Group();scene.add(block);
-const U={uPtr:{value:new THREE.Vector3()},uK:{value:0},uS:{value:1}};
-const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-
-/* ---------- procedural brick textures ---------- */
-function shade(hex,v){const n=parseInt(hex.slice(1),16);const c=[n>>16&255,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x+v))));return `rgb(${c[0]},${c[1]},${c[2]})`}
-function lcg(seed){let r=seed%2147483647;if(r<=0)r+=2147483646;return()=>{r=r*16807%2147483647;return r/2147483647}}
-function mkNoise(seed){const r=lcg(seed),N=64,G=new Float32Array(N*N);for(let i=0;i<G.length;i++)G[i]=r();
-  const sm=t=>t*t*(3-2*t);
-  const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=sm(x-xi),fy=sm(y-yi),x0=((xi%N)+N)%N,y0=((yi%N)+N)%N,x1=(x0+1)%N,y1=(y0+1)%N;
-    const a=G[y0*N+x0],b=G[y0*N+x1],c=G[y1*N+x0],d=G[y1*N+x1];return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy};
-  return (x,y)=>n(x,y)*.55+n(x*2.1,y*2.1)*.3+n(x*4.3,y*4.3)*.15;}
-function brickCanvas(base,mortar,seed,bump){
-  const SZ=720,K=1.5,c=document.createElement('canvas');c.width=c.height=SZ;const g=c.getContext('2d');
-  const rnd=lcg(seed),bw=120,bh=40,gap=6,jit=()=>(rnd()-.5)*2;
-  const m=document.createElement('canvas');m.width=m.height=SZ;const mg=m.getContext('2d');
-  mg.fillStyle='#000';mg.fillRect(0,0,SZ,SZ);mg.fillStyle='#fff';
-  g.scale(K,K);mg.scale(K,K);
-  g.fillStyle=mortar;g.fillRect(0,0,480,480);
-  const tint=[];
-  for(let row=0;row<12;row++){const off=row%2?bw/2:0;
-    for(let i=-1;i<=4;i++){const x=i*bw+off+gap/2,y=row*bh+gap/2,w=bw-gap,h=bh-gap,v=(rnd()-.5)*46,burn=rnd();
-      const e=1.3,P=[[x+jit()*e,y+jit()*e],[x+w*.5+jit(),y+jit()*.8],[x+w+jit()*e,y+jit()*e],[x+w+jit()*.8,y+h*.5+jit()],[x+w+jit()*e,y+h+jit()*e],[x+w*.5+jit(),y+h+jit()*.8],[x+jit()*e,y+h+jit()*e],[x+jit()*.8,y+h*.5+jit()]];
-      if(rnd()<.35){const k=Math.floor(rnd()*4)*2;P[k][0]+=(k<4?1:-1)*(2+rnd()*3);P[k][1]+=(k%4?-1:1)*(1+rnd()*2.5)}
-      for(const ctx of [g,mg]){ctx.beginPath();P.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()}
-      g.fillStyle=bump?shade('#b0b0b0',v*.3):shade(base,v);g.fill();mg.fill();
-      if(!bump){
-        g.save();g.beginPath();P.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.clip();
-        const ns=1+Math.floor(rnd()*3);
-        for(let q=0;q<ns;q++){g.fillStyle=`rgba(${rnd()<.6?'30,12,8':'210,150,100'},${.08+rnd()*.14})`;g.beginPath();g.ellipse(x+rnd()*w,y+rnd()*h,10+rnd()*34,3+rnd()*8,0,0,6.3);g.fill()}
-        if(burn>.7){g.fillStyle='rgba(25,10,8,.25)';g.fillRect(x,y,w,h*.35)}
-        g.restore();
-        g.lineWidth=1.1;g.strokeStyle='rgba(255,230,200,.22)';g.beginPath();g.moveTo(P[0][0]+1,P[0][1]+1);g.lineTo(P[2][0]-1,P[2][1]+1);g.stroke();
-        g.strokeStyle='rgba(0,0,0,.32)';g.beginPath();g.moveTo(P[6][0]+1,P[6][1]-.5);g.lineTo(P[4][0]-1,P[4][1]-.5);g.stroke();
-      }
-    }}
-  const img=g.getImageData(0,0,SZ,SZ),d=img.data,md=mg.getImageData(0,0,SZ,SZ).data,N1=mkNoise(seed+3),N2=mkNoise(seed+11),r2=lcg(seed*7+1);
-  for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){const i=(y*SZ+x)*4,isB=md[i]>127;
-    const big=N1(x/38,y/38)-.5,fine=N2(x/3.2,y/3.2)-.5,mid=N1(x/11+9,y/11+4)-.5;
-    let f=isB?1+big*.34+mid*.18+fine*.26:1+big*.18+fine*.5+mid*.1;
-    const sp=r2();
-    if(isB&&sp<.014)f*=.5; else if(sp>.992)f*=1.28; else if(!isB&&sp<.05)f*=.78;
-    if(bump&&!isB)f*=.38;
-    d[i]=Math.max(0,Math.min(255,d[i]*f));d[i+1]=Math.max(0,Math.min(255,d[i+1]*f));d[i+2]=Math.max(0,Math.min(255,d[i+2]*f));}
-  g.setTransform(1,0,0,1,0,0);g.putImageData(img,0,0);
-  const r3=lcg(seed+99);
-  for(let k=0;k<(bump?260:150);k++){const px=r3()*SZ,py=r3()*SZ,pr=.8+r3()*2.2;
-    g.fillStyle=bump?'rgba(0,0,0,.7)':'rgba(25,10,6,.55)';g.beginPath();g.ellipse(px,py,pr,pr*.8,0,0,6.3);g.fill();
-    if(!bump){g.fillStyle='rgba(255,225,190,.18)';g.beginPath();g.ellipse(px+.4,py+pr*.7,pr*.8,pr*.4,0,0,6.3);g.fill()}}
-  return c;
-}
-function mkTex(c,srgb){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t}
-const PAL={nav:['#33231e','#5f544c'],A:['#8f3a27','#a89a8c'],B:['#8a5e1f','#ab9f8a'],C:['#573026','#8e8176'],D:['#7d2f31','#a6978d'],E:['#34495c','#8d969c']};
-const bumpTex=mkTex(brickCanvas('','',7,true),false);
-const brickTex={};let n0=0;for(const k in PAL)brickTex[k]=mkTex(brickCanvas(PAL[k][0],PAL[k][1],977*(++n0)+13,false),true);
-
-function brickMat(k){
-  const m=new THREE.MeshPhysicalMaterial({map:brickTex[k],bumpMap:bumpTex,bumpScale:5,roughness:.8,metalness:0,clearcoat:.18,clearcoatRoughness:.5,envMapIntensity:1,emissive:new THREE.Color(1,.45,.15),emissiveIntensity:0,color:new THREE.Color(.74,.74,.74)});
-  m.onBeforeCompile=sh=>{
-    Object.assign(sh.uniforms,U);
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;\nuniform vec3 uPtr;uniform float uK;uniform float uS;')
-      .replace('#include <opaque_fragment>','float gd=distance(vWP.xy,uPtr.xy)/(300.0*uS);outgoingLight+=vec3(1.0,.5,.2)*.2*uK*exp(-1.6*gd*gd);\n#include <opaque_fragment>');
-  };
-  return m;
-}
-
-/* ---------- geometry helpers ---------- */
-function insetPoly(P,d){
-  const n=P.length;let A=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]}
-  const sg=A>0?1:-1,L=[];
-  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
-    L.push({p:[a[0]-dy/l*sg*d,a[1]+dx/l*sg*d],d:[dx/l,dy/l]})}
-  return P.map((_,i)=>{const l1=L[(i+n-1)%n],l2=L[i],den=l1.d[0]*l2.d[1]-l1.d[1]*l2.d[0];
-    if(Math.abs(den)<1e-6)return l2.p.slice();
-    const t=((l2.p[0]-l1.p[0])*l2.d[1]-(l2.p[1]-l1.p[1])*l2.d[0])/den;
-    return [l1.p[0]+l1.d[0]*t,l1.p[1]+l1.d[1]*t]});
-}
-function roundedShape(pts,r){
-  const n=pts.length,sh=new THREE.Shape();
-  for(let i=0;i<n;i++){const p0=pts[(i+n-1)%n],p1=pts[i],p2=pts[(i+1)%n];
-    const v1=[p0[0]-p1[0],p0[1]-p1[1]],v2=[p2[0]-p1[0],p2[1]-p1[1]],l1=Math.hypot(v1[0],v1[1])||1,l2=Math.hypot(v2[0],v2[1])||1;
-    const rr=Math.min(r,l1*.45,l2*.45),a=[p1[0]+v1[0]/l1*rr,p1[1]+v1[1]/l1*rr],b=[p1[0]+v2[0]/l2*rr,p1[1]+v2[1]/l2*rr];
-    if(i===0)sh.moveTo(a[0],a[1]);else sh.lineTo(a[0],a[1]);
-    sh.quadraticCurveTo(p1[0],p1[1],b[0],b[1]);
-  }
-  sh.closePath();return sh;
-}
-function brickUV(geo,cx,cy,T){
-  const pos=geo.attributes.position,nor=geo.attributes.normal,uv=geo.attributes.uv;
-  for(let i=0;i<pos.count;i++){const X=pos.getX(i)+cx,Y=cy-pos.getY(i);
-    if(Math.abs(nor.getZ(i))>.5)uv.setXY(i,X/T,Y/T);else uv.setXY(i,(X+Y)/T,pos.getZ(i)/T*2.5)}
-  uv.needsUpdate=true;
-}
-
-/* ---------- layout state ---------- */
-let W=0,H=0,S=1,TS=1,bw=0,bh=0,navH=0,pw=0,ph=0,portrait=false,depth=0,bevel=0;
-const pageCv=document.createElement('canvas'),navCv=document.createElement('canvas');
-let pageTex=null,navTex=null;
-const pieces=[];
-const ORDER=['nav','A','B','C','D','E'];
-const CELLS={A:['TL','tAB','J0','bAD','BL'],B:['tAB','tBC','J1','J0'],C:['tBC','tCE','J2','J1'],D:['J0','J1','J2','bDE','bAD'],E:['tCE','TR','BR','bDE','J2']};
-const BASE={TL:[0,0],TR:[1,0],BL:[0,1],BR:[1,1],tAB:[.22,0],tBC:[.515,0],tCE:[.84,0],bAD:[.34,1],bDE:[.865,1],J0:[.385,.72],J1:[.48,.62],J2:[.716,.49]};
-const DRIFT={tAB:[.03,0,13,0],tBC:[.03,0,17,1.7],tCE:[.03,0,11,3.1],bAD:[.03,0,15,4.2],bDE:[.03,0,19,5.5],J0:[.03,.05,12,.6],J1:[.03,.05,16,2.4],J2:[.03,.05,14,4.9]};
-const JUNC=['J0','J1','J2'];
-
-/* ---------- UI state ---------- */
-let hov=null,navHov=null,btns=new Map(),navBtns=new Map();
-const DEFS=['В/Ц','Водопотребность','Подвижность','Влажность заполнителей','Класс прочности'];
-
-function fnt(px,w){return `${w||500} ${px}px "Golos Text",system-ui,sans-serif`}
-function drawPage(){
-  const dpr=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
-  if(pageCv.width!==Math.round(pw*dpr)||pageCv.height!==Math.round(ph*dpr)){pageCv.width=Math.round(pw*dpr);pageCv.height=Math.round(ph*dpr)}
-  const g=pageCv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,pw,ph);
-  g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=16*TS;g.shadowOffsetY=2*TS;
-  const L=portrait?.07*pw:.055*pw;
-  let hs=portrait?Math.min(.15*pw,.1*ph):Math.min(.078*pw,.2*ph);
-  g.font=fnt(hs,600);g.letterSpacing=(-.04*hs)+'px';{const mw=g.measureText('по кирпичику.').width,av=pw-L*1.4;if(mw>av)hs*=av/mw}
-  g.textBaseline='alphabetic';g.textAlign='left';
-  {const ss0=Math.max(14,portrait?16*TS:25*TS),yA=.135*ph+hs*1.25+hs*.98,sA=yA+hs*.52,bh0=Math.max(40,46*TS);
-   g.font=fnt(hs,600);g.letterSpacing=(-.04*hs)+'px';const hw=g.measureText('по кирпичику.').width;
-   const px0=L-26*TS,py0=.135*ph-34*TS,pw0=Math.min(pw-px0-10,Math.max(hw,portrait?pw*.8:pw*.5)+52*TS),ph0=sA+3*ss0*1.5+ss0*.6+bh0+30*TS-py0;
-   const sc=g.shadowColor,sb=g.shadowBlur;g.shadowColor='transparent';g.fillStyle='rgba(20,11,8,.66)';g.beginPath();g.roundRect(px0,py0,pw0,ph0,12*TS);g.fill();
-   g.strokeStyle='rgba(255,200,150,.18)';g.lineWidth=1;g.stroke();g.shadowColor=sc;g.shadowBlur=sb;}
-  g.font=fnt(Math.max(12,16*TS),600);g.letterSpacing=(.16*Math.max(12,16*TS))+'px';g.fillStyle='rgba(255,236,218,.9)';
-  g.fillText('ИИ ДЛЯ ТЕХНОЛОГА СТРОЙМАТЕРИАЛОВ',L,.135*ph);
-  g.letterSpacing=(-.04*hs)+'px';g.font=fnt(hs,600);
-  const y1=.135*ph+hs*1.25,y2=y1+hs*.98;
-  g.fillStyle='#fbf1e6';g.fillText('Считаем',L,y1);
-  g.fillStyle='#ffb77d';g.fillText('по кирпичику.',L,y2);
-  g.letterSpacing='0px';
-  const ss=Math.max(14,portrait?16*TS:25*TS);g.font=fnt(ss,500);g.fillStyle='rgba(255,244,232,.95)';
-  const s1=y2+hs*.52;
-  const sub=portrait?['Бетон, кирпич, полимерные изделия:','составы, контроль, причины дефектов.','Формулы считают, ИИ разбирает.']:['Бетон, кирпич, полимеры: составы, контроль, дефекты.','Формулы считают, ИИ разбирает, технолог решает.'];
-  sub.forEach((t,i)=>{g.fillText(t,L,s1+i*ss*1.5);g.fillText(t,L,s1+i*ss*1.5)});
-  const by=s1+sub.length*ss*1.5+ss*.6,bwid=Math.max(196,222*TS),bhei=Math.max(40,46*TS);
-  btns.clear();
-  g.shadowColor='transparent';
-  g.fillStyle=hov==='demo'?'#ff8a3d':'#f8eee3';
-  g.beginPath();g.roundRect(L,by,bwid,bhei,6*TS);g.fill();
-  g.fillStyle='#1b1210';g.font=fnt(Math.max(14,16*TS),600);g.textAlign='center';g.fillText('Перейти на сайт',L+bwid/2,by+bhei/2+Math.max(14,16*TS)*.34);
-  btns.set('demo',{x:L,y:by,w:bwid,h:bhei});
-  g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=8*TS;
-  g.textAlign='left';g.fillStyle='#fbf1e6';g.font=fnt(Math.max(14,16*TS),500);
-  const lx=L+bwid+24*TS,lt='Как это работает →',lw=g.measureText(lt).width,ly=by+bhei/2+Math.max(14,16*TS)*.34;
-  g.fillText(lt,lx,ly);
-  if(hov==='how'){g.fillRect(lx,ly+4*TS,lw,Math.max(1.5,1.5*TS))}
-  btns.set('how',{x:lx-6,y:by,w:lw+12,h:bhei});
-  g.shadowColor='transparent';
-  g.font=fnt(Math.max(11,14*TS),500);g.letterSpacing='.05em';g.fillStyle='rgba(255,236,218,.75)';
-  g.textAlign='left';g.fillText('© TechMaster AI, учебный проект',L,.93*ph);
-  if(!portrait){g.textAlign='right';g.fillText('ГОСТ 7473 · ГОСТ 27006 · ГОСТ 18105',pw-.045*pw,.93*ph)}
-  g.letterSpacing='0px';
-  pageTex.needsUpdate=true;
-}
-function drawNav(){
-  const dpr=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
-  if(navCv.width!==Math.round(bw*dpr)||navCv.height!==Math.round(navH*dpr)){navCv.width=Math.round(bw*dpr);navCv.height=Math.round(navH*dpr)}
-  const g=navCv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,bw,navH);
-  navBtns.clear();
-  const cy=navH/2,fs=Math.max(14,15.5*TS),m=Math.max(16,.03*bw);
-  g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6*TS;
-  const ms=Math.max(18,22*TS);g.fillStyle='#ff7a2f';g.beginPath();g.roundRect(m,cy-ms/2,ms,ms,4*TS);g.fill();
-  g.fillStyle='#2b1510';g.fillRect(m+ms*.28,cy-ms*.22,ms*.44,ms*.1);g.fillRect(m+ms*.28,cy+ms*.12,ms*.44,ms*.1);
-  g.fillStyle='#fbf1e6';g.font=fnt(fs*1.08,600);g.textAlign='left';g.textBaseline='middle';
-  g.fillText('TechMaster AI',m+ms+10*TS,cy);
-  let x=bw*(portrait?.5:.34);
-  if(!portrait||bw>520){
-    [['Расчёт','t1'],['Диагностика','t2'],['Методика','t3']].forEach(([t,k])=>{
-      g.font=fnt(fs,500);const w=g.measureText(t).width;
-      g.fillStyle=navHov===k?'#ffffff':'rgba(255,236,218,.62)';g.fillText(t,x,cy);
-      navBtns.set(k,{x:x-10,y:0,w:w+20,h:navH});x+=w+34*TS;
-    });
-  }
-  g.font=fnt(fs,600);const dt='На сайт',dw=g.measureText(dt).width,bwi=dw+28*TS,bhi=Math.max(30,34*TS),bx=bw-m-bwi;
-  g.shadowColor='transparent';
-  g.strokeStyle=navHov==='t1d'?'#ff8a3d':'rgba(255,236,218,.45)';g.lineWidth=1.3;g.beginPath();g.roundRect(bx,cy-bhi/2,bwi,bhi,5*TS);g.stroke();
-  g.fillStyle=navHov==='t1d'?'#ff8a3d':'#fbf1e6';g.textAlign='center';g.fillText(dt,bx+bwi/2,cy);
-  navBtns.set('t1d',{x:bx,y:cy-bhi/2,w:bwi,h:bhi});
-  navTex.needsUpdate=true;
-}
-
-/* ---------- pieces ---------- */
-function makePiece(id){
-  const mat=brickMat(id==='nav'?'nav':id);
-  const mesh=new THREE.Mesh(new THREE.BufferGeometry(),mat);
-  const tm=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false}));
-  const group=new THREE.Group();group.add(mesh,tm);block.add(group);
-  return {id,mat,mesh,tm,group,cx:0,cy:0,hw:1,hh:1,ox:0,oy:0,z:0,vz:0,rx:0,vrx:0,ry:0,vry:0,hl:0,fly:null,delayOut:0,delayIn:0};
-}
-ORDER.forEach(id=>pieces.push(makePiece(id)));
-const P=Object.fromEntries(pieces.map(p=>[p.id,p]));
-
-function buildPiece(p,poly,texW,texH,tex,ox,oy){
-  const ins=insetPoly(poly,7*S);
-  let cx=0,cy=0;ins.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=ins.length;cy/=ins.length;
-  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
-  const loc=ins.map(q=>{mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);return [q[0]-cx,-(q[1]-cy)]});
-  const sh=roundedShape(loc,20*S);
-  const eg=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3,curveSegments:5});
-  eg.translate(0,0,-depth/2);
-  brickUV(eg,cx+ox,cy+oy,440*S);
-  p.mesh.geometry.dispose();p.mesh.geometry=eg;
-  const sg=new THREE.ShapeGeometry(sh,5);
-  const pos=sg.attributes.position,suv=sg.attributes.uv;
-  for(let i=0;i<pos.count;i++){suv.setXY(i,(pos.getX(i)+cx)/texW,1-(cy-pos.getY(i))/texH)}
-  suv.needsUpdate=true;
-  p.tm.geometry.dispose();p.tm.geometry=sg;p.tm.position.z=depth/2+bevel+.6;
-  p.tm.material.map=tex;p.tm.material.needsUpdate=false;
-  p.cx=cx+ox;p.cy=cy+oy;p.hw=(mxx-mnx)/2;p.hh=(mxy-mny)/2;
-}
-
-function pointsAt(t,pn,pk){
-  const out={},asp=pw/ph;
-  for(const k in BASE){
-    let [x,y]=BASE[k];const d=DRIFT[k];
-    if(d){x+=Math.sin(t*6.2832/d[2]+d[3])*d[0];if(d[1])y+=Math.sin(t*6.2832/(d[2]*.8)+d[3]+1)*d[1];
-      if(pn&&JUNC.includes(k)){const dx=(x-pn[0])*asp,dy=y-pn[1],dd=Math.hypot(dx,dy);
-        if(dd<.6){const f=.05*(1-dd/.6)*pk/(dd||1);x+=dx/asp*f;y+=dy*f}}}
-    out[k]=portrait?[y,x]:[x,y];
-  }
-  return out;
-}
-let ptrPanel=null,ptrFade=0;
-function rebuild(t){
-  const pts=pointsAt(t,ptrPanel,ptrFade);
-  for(const id of ['A','B','C','D','E']){
-    const poly=CELLS[id].map(n=>[pts[n][0]*pw,pts[n][1]*ph]);
-    buildPiece(P[id],poly,pw,ph,pageTex,0,navH);
-  }
-}
-function buildNav(){
-  buildPiece(P.nav,[[0,0],[bw,0],[bw,navH],[0,navH]],bw,navH,navTex,0,0);
-}
-function placePieces(){
-  pieces.forEach((p,i)=>{
-    const lx=p.cx-bw/2,ly=bh/2-p.cy;
-    p.base=new THREE.Vector3(lx,ly,0);
-    const r=Math.random;
-    const dir=new THREE.Vector2(lx,ly).normalize();if(!isFinite(dir.x))dir.set(0,1);
-    p.fly={fx:(dir.x*(500+r()*300)+(r()-.5)*200)*S,fy:(dir.y*(250+r()*250)-250-r()*200)*S,fz:(420+r()*380)*S,g:(700+r()*400)*S,
-      axis:new THREE.Vector3(r()-.5,r()-.5,r()-.5).normalize(),ang:2+r()*1.6};
-  });
-}
-
-/* ---------- panel hit planes ---------- */
-const panelPlane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial());panelPlane.visible=false;block.add(panelPlane);
-const navPlane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial());navPlane.visible=false;block.add(navPlane);
-
-/* ---------- sliver ("Назад") ---------- */
-const sliver={mesh:null,s:0,tgt:0,hov:false,rx:0,vrx:0,ry:0,vry:0,cx:0,cy:0,k:1};
-const slMat=new THREE.MeshPhysicalMaterial({map:brickTex.nav,bumpMap:bumpTex,bumpScale:4,roughness:.5,metalness:0,clearcoat:.8,clearcoatRoughness:.15,iridescence:.35,iridescenceIOR:1.3,iridescenceThicknessRange:[250,650],envMapIntensity:1.2});
-function buildSliver(){
-  if(sliver.mesh){scene.remove(sliver.mesh);sliver.mesh.geometry.dispose()}
-  const k=W/1918;sliver.k=k;
-  const pts=[[.147,.243],[.252,.169],[.287,.277],[.151,.258]].map(q=>[q[0]*W,q[1]*H]);
-  let cx=0,cy=0;pts.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=4;cy/=4;
-  const sh=roundedShape(pts.map(q=>[q[0]-cx,-(q[1]-cy)]),10*k);
-  const g=new THREE.ExtrudeGeometry(sh,{depth:11*k,bevelEnabled:true,bevelThickness:2.6*k,bevelSize:2.6*k,bevelSegments:3,curveSegments:5});
-  g.translate(0,0,-5.5*k);brickUV(g,cx,cy,440*Math.max(S,.5));
-  const m=new THREE.Mesh(g,slMat);m.position.set(cx-W/2,H/2-cy,0);m.visible=false;scene.add(m);
-  sliver.mesh=m;sliver.cx=cx;sliver.cy=cy;
-}
-
-/* ---------- resize ---------- */
-function layout(){
-  W=hero.clientWidth;H=hero.clientHeight;if(!W||!H)return;
-  renderer.setSize(W,H,false);
-  camera.aspect=W/H;camera.position.set(0,0,(H/2)/Math.tan(THREE.MathUtils.degToRad(15)));camera.updateProjectionMatrix();
-  key.position.set(-W*.45,H*.7,900);
-  portrait=W/H<.95;
-  const mx=W<640?16:W*.055,my=W<640?16:H*.085;
-  bw=W-2*mx;bh=H-2*my;S=Math.max(bw/1730,.5);TS=portrait?Math.max(bw/620,.6):Math.max(S,.62);
-  depth=13*S;bevel=2.6*S;U.uS.value=S;
-  navH=Math.max(.108*bh,54);pw=bw;ph=bh-navH;
-  if(pageTex)pageTex.dispose();if(navTex)navTex.dispose();
-  pageCv.width=pageCv.height=navCv.width=navCv.height=1;
-  pageTex=new THREE.CanvasTexture(pageCv);pageTex.colorSpace=THREE.SRGBColorSpace;pageTex.anisotropy=aniso;
-  navTex=new THREE.CanvasTexture(navCv);navTex.colorSpace=THREE.SRGBColorSpace;navTex.anisotropy=aniso;
-  drawPage();drawNav();
-  panelPlane.scale.set(pw,ph,1);panelPlane.position.set(0,bh/2-navH-ph/2,depth/2+bevel+2);
-  navPlane.scale.set(bw,navH,1);navPlane.position.set(0,bh/2-navH/2,depth/2+bevel+2);
-  buildNav();rebuild(clock);placePieces();buildSliver();
-  block.updateMatrixWorld(true);
-}
-
-/* ---------- pointer ---------- */
-const rc=new THREE.Raycaster();
-const ndc=new THREE.Vector2();let inside=false,ptrX=0,ptrY=0,lastHit=null;
-hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));inside=true});
-hero.addEventListener('pointerleave',()=>{inside=false;hov=null;navHov=null;cv.style.cursor=''});
-hero.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));inside=true;pick()});
-
-let mode='in',mt=0,view='main';
-function inRect(r,x,y){return x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h}
-function pick(){
-  rc.setFromCamera(ndc,camera);
-  let nh=null,nn=null;
-  if(mode==='idle'&&view==='main'){
-    let h=rc.intersectObject(panelPlane)[0];
-    if(h){const x=h.uv.x*pw,y=(1-h.uv.y)*ph;for(const [k,r] of btns)if(inRect(r,x,y))nh=k}
-    h=rc.intersectObject(navPlane)[0];
-    if(h){const x=h.uv.x*bw,y=(1-h.uv.y)*navH;for(const [k,r] of navBtns)if(inRect(r,x,y))nn=k}
-  }
-  if(nh!==hov){hov=nh;drawPage()}
-  if(nn!==navHov){navHov=nn;drawNav()}
-  cv.style.cursor=(nh||nn)?'pointer':'';
-}
-hero.addEventListener('click',()=>{
-  if(mode!=='idle'||view!=='main')return;
-  pick();
-  if(hov==='demo'){flyTo('t6')}
-  else if(hov==='how'){shatter()}
-  else if(navHov){flyTo(navHov==='t1d'?'t6':navHov)}
-});
-
-/* ---------- shatter / back ---------- */
-const defs=$('defs'),back=$('back');
-function shatter(){
-  view='defs';mode='out';mt=0;
-  pieces.forEach((p,i)=>p.delayOut=i*.04);
-  setTimeout(()=>{if(view==='defs'){defs.classList.add('on');defs.setAttribute('aria-hidden','false')}},280);
-  setTimeout(()=>{if(view==='defs'){sliver.tgt=1;back.classList.add('on')}},300);
-}
-function flyTo(k){
-  if(reduce||mode!=='idle'){goTab(k);return}
-  goTab(k);
-}
-function out(){if(mode!=='idle')return;view='fly';mode='out';mt=0;pieces.forEach((p,i)=>p.delayOut=i*.035);start()}
-function enter(){view='main';mode='in';mt=0;pieces.forEach((p,i)=>p.delayIn=i?.03+i*.03:0);start()}
-function goBack(){
-  view='main';mode='in';mt=0;defs.classList.remove('on');defs.setAttribute('aria-hidden','true');
-  sliver.tgt=0;back.classList.remove('on');sliver.hov=false;
-  pieces.forEach((p,i)=>p.delayIn=i?.03+i*.03:0);
-}
-back.addEventListener('click',goBack);
-back.addEventListener('pointerenter',()=>sliver.hov=true);
-back.addEventListener('pointerleave',()=>sliver.hov=false);
-
-/* ---------- main loop ---------- */
-let clock=0,last=performance.now(),acc=0,visible=true,running=false,tiltX=0,tiltY=0,tgtX=0,tgtY=0;
-const qH=new THREE.Quaternion(),qT=new THREE.Quaternion(),eu=new THREE.Euler(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),tmpV=new THREE.Vector3(),loc=new THREE.Vector3();
-const easeBack=u=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
-function spring(o,k,v,tg,dt){const n=Math.ceil(dt/.008);const h=dt/n;for(let i=0;i<n;i++){o[v]+=(-170*(o[k]-tg)-19*o[v])*h;o[k]+=o[v]*h}}
-
-function frame(now){
-  if(!visible||!hero.clientWidth||pieces.some(p=>!p.base)){running=false;return}
-  const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;mt+=dt;acc+=dt;
-  // global tilt
-  const nx=inside?ndc.x:0,nyd=inside?-ndc.y:0;
-  tgtY=(nx*7-1.2)*Math.PI/180;tgtX=(nyd*5.5-.8)*Math.PI/180;
-  const a=1-Math.exp(-dt/.3);tiltX+=(tgtX-tiltX)*a;tiltY+=(tgtY-tiltY)*a;
-  block.rotation.set(tiltX,tiltY,0);block.updateMatrixWorld(true);
-  // pointer in panel space + glow
-  ptrFade+=((inside&&mode==='idle'?1:0)-ptrFade)*(1-Math.exp(-dt/.25));
-  U.uK.value=ptrFade;
-  let hovered=null,rel=null;
-  if(inside){
-    rc.setFromCamera(ndc,camera);
-    if(rc.ray.intersectPlane(plane,tmpV))U.uPtr.value.copy(tmpV);
-    const hp=rc.intersectObject(panelPlane)[0];
-    if(hp)ptrPanel=[hp.uv.x,1-hp.uv.y];else ptrPanel=null;
-    if(mode==='idle'&&view==='main'){
-      const hit=rc.intersectObjects(pieces.map(p=>p.mesh),false)[0];
-      if(hit){hovered=pieces.find(p=>p.mesh===hit.object);loc.copy(hit.point);block.worldToLocal(loc);
-        rel=[Math.max(-1,Math.min(1,(loc.x-hovered.base.x)/hovered.hw)),Math.max(-1,Math.min(1,(loc.y-hovered.base.y)/hovered.hh))]}
-    }
-    pick();
-  }else ptrPanel=null;
-  if(acc>=1/45&&!(mode==='out'&&mt>1.5)){acc=0;rebuild(clock);placePiecesPos()}
-  // piece springs + fly
-  let allIn=true;
-  pieces.forEach((p,i)=>{
-    const isH=p===hovered,lift=(p.id==='nav'?32:50)*S;
-    spring(p,'z','vz',isH?lift:0,dt);
-    spring(p,'rx','vrx',isH?-rel[1]*.24:0,dt);
-    spring(p,'ry','vry',isH?rel[0]*.24:0,dt);
-    p.hl+=((isH?1:0)-p.hl)*(1-Math.exp(-dt/.12));
-    p.mat.envMapIntensity=1+.9*p.hl;p.mat.emissiveIntensity=.07*p.hl;
-    let e=0;
-    if(mode==='out'){const u=Math.min(1,Math.max(0,(mt-p.delayOut)/.72));e=u*u*u;}
-    else if(mode==='in'){const u=Math.min(1,Math.max(0,(mt-p.delayIn)/.72));e=1-easeBack(u);if(u<1)allIn=false}
-    p.e=e;
-    const f=p.fly;
-    p.group.position.set(p.base.x+f.fx*e,p.base.y+f.fy*e-f.g*e*e,p.z+f.fz*e);
-    qT.setFromAxisAngle(f.axis,f.ang*e);eu.set(p.rx,p.ry,0);qH.setFromEuler(eu);
-    p.group.quaternion.copy(qT).multiply(qH);
-    p.group.visible=!(mode==='out'&&e>=.999);
-  });
-  if(mode==='in'&&allIn&&mt>.1){mode='idle'}
-  // sliver
-  sliver.s+=(sliver.tgt-sliver.s)*(1-Math.exp(-dt/.12));
-  if(sliver.mesh){
-    const s=Math.max(.0001,sliver.s);sliver.mesh.visible=sliver.s>.01;sliver.mesh.scale.setScalar(s);
-    const wob=Math.sin(clock*6.28)*.035,wob2=Math.sin(clock*5.2+1)*.03;
-    spring(sliver,'rx','vrx',sliver.hov?-.14:0,dt);spring(sliver,'ry','vry',sliver.hov?.1:0,dt);
-    sliver.mesh.rotation.set(.08+wob2+sliver.rx,-.16+wob+sliver.ry,0);
-  }
-  renderer.render(scene,camera);
-  requestAnimationFrame(frame);
-}
-function placePiecesPos(){
-  pieces.forEach(p=>{p.base.set(p.cx-bw/2,bh/2-p.cy,0)});
-}
-function start(){if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
-new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()},{threshold:0}).observe(hero);
-new ResizeObserver(()=>{if(!hero.clientWidth)return;layout();if(visible)start()}).observe(hero);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(pageTex){drawPage();drawNav()}});
-layout();pieces.forEach(p=>p.delayIn=p.id==='nav'?0:.03+ORDER.indexOf(p.id)*.03);
-start();
-window.__tm={pieces,shatter,goBack,enter,flyTo,out,get mode(){return mode}};
-requestAnimationFrame(()=>requestAnimationFrame(()=>dispatchEvent(new Event('tm3d'))));
-}
-
-</script>
 </body>
 </html>
