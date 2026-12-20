@@ -1,0 +1,23 @@
+{
+  "name": "TechMaster AI — помощник технолога стройматериалов",
+  "short_name": "TechMaster AI",
+  "description": "Бетон, керамический кирпич и полимерные изделия: расчёты, испытания, контроль партии и ИИ-консультант.",
+  "lang": "ru",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0908",
+  "theme_color": "#1b1210",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Расчёт бетона", "url": "/?source=app#calc", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Диагностика дефектов", "url": "/?source=app#diag", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
